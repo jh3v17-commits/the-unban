@@ -395,7 +395,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .fv-bar li i{display:block;height:2px;margin-bottom:12px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
 .fv-bar li i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.65,0,.35,1)}
 .fv-bar li.on,.fv-bar li.done{color:#fff}
-.fv-bar li.on i::after,.fv-bar li.done i::after{transform:none}
+.fv-bar li.done i::after{transform:none}
+.fv-bar li i.rs::after{transform:scaleX(0)!important;transition:none!important}   /* 게이지 처음부터 다시 */
+.fv-bar li.on i::after{transform:none;transition:transform var(--fvd,6s) linear}   /* 게이지: 지금 영상 막대가 6초 동안 차오르고, 다 차면 다음 영상으로 (2026-12-10 사용자 요청) */
 /* 마지막 단계(4): 03 다음 휠 → 처음처럼 카드 3장으로 다시 나옴(영상이 가운데 카드로 줄어들고 양옆 카드가 돌아옴) → 다음 휠에 푸터 */
 .fv-mob{display:none}
 @media (prefers-reduced-motion:reduce){.fv-st,.fv-p,.fv-p video,.fv-side,.fv-head,.fv-txt li,.fv-bar{transition:none}}
@@ -415,7 +417,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   /* 단계 0 = 제목 + 카드 3장 / 1~3 = 가운데가 화면 전체 + 장비 영상 하나씩 / 4 = 다시 카드 3장으로 나옴(다음 휠은 푸터). 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 */
   (()=>{const sec=document.currentScript.parentElement,st=sec.querySelector('.fv-st'),ps=[...sec.querySelectorAll('.fv-p')],vids=ps.map(p=>p.querySelector('video')),
       L=sec.querySelector('.fv-side.l'),R=sec.querySelector('.fv-side.r'),txt=[...sec.querySelectorAll('.fv-txt li')],bars=[...sec.querySelectorAll('.fv-bar li')],
-      head=sec.querySelector('.fv-head .wrap'),N=ps.length,mob=()=>matchMedia('(max-width:768px)').matches;let i=0,seen=false;
+      head=sec.querySelector('.fv-head .wrap'),N=ps.length,mob=()=>matchMedia('(max-width:768px)').matches,
+      reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=6000;let i=0,seen=false,tmr=0;
+    sec.querySelector('.fv-bar').style.setProperty('--fvd',DUR/1000+'s');
     /* 카드 자리: 제목줄(.wrap) 폭을 3칸으로(사이 24px), 윗선은 제목 아래 40px, 아랫선은 화면 아래 7vh */
     const layout=()=>{if(mob())return;const r=sec.getBoundingClientRect(),w=head.getBoundingClientRect(),g=24,cw=(w.width-2*g)/3,
         top=Math.max(w.bottom-r.top+40,innerHeight*.36),h=r.height*.93-top,x0=w.left-r.left;
@@ -425,13 +429,16 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const play=()=>vids.forEach((v,j)=>{const on=seen&&(mob()?j===0:i>0&&i<=N&&j===cur());if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
     const set=k=>{const was=i;i=Math.max(0,Math.min(N+1,k));if(i!==was&&i>0&&i<=N)vids[i-1].currentTime=0;sec.classList.toggle('full',i>0&&i<=N);const c=Math.max(0,cur());
       ps.forEach((p,j)=>{p.classList.toggle('cur',j===c);p.classList.toggle('past',j<c);p.classList.toggle('next',j>c)});
-      [txt,bars].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===i-1)));bars.forEach((e,j)=>e.classList.toggle('done',j<i-1));play()};
+      [txt,bars].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===i-1)));bars.forEach((e,j)=>e.classList.toggle('done',j<i-1));
+      if(i>0&&i<=N){const g=bars[i-1].querySelector('i');g.classList.add('rs');void g.offsetWidth;g.classList.remove('rs')}play();auto()};
+    /* 자동 넘김: 영상 화면(1~3단계)이 보이는 동안 6초마다 다음 영상, 03 다음은 다시 01 (휠로 움직이면 시간 처음부터) */
+    const auto=()=>{clearTimeout(tmr);if(reduce||mob()||!seen||i<1||i>N)return;tmr=setTimeout(()=>{if(seen&&i>=1&&i<=N)set(i<N?i+1:1)},DUR)};
     /* 카드를 눌러도 이동: 왼쪽=01 · 가운데=01부터 · 오른쪽=03 */
     [[L,1],[st,1],[R,3]].forEach(([c,k])=>c.addEventListener('click',()=>{if(i===0&&!mob())set(k)}));
     sec._step=dir=>{if(mob())return false;const k=i+dir;if(k<0||k>N+1)return false;set(k);return true};
     sec._enter=from=>set(from==='below'?N+1:0);
     set(0);layout();addEventListener('resize',layout);if(document.fonts)document.fonts.ready.then(layout);
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vids.forEach(v=>v.preload='auto');play()}),{rootMargin:'50% 0px'}).observe(sec);
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vids.forEach(v=>v.preload='auto');play();auto()}),{rootMargin:'50% 0px'}).observe(sec);
     else{seen=true;play()}})();
   </script>
 </section>
@@ -457,15 +464,13 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .sk-copy .w{display:inline-block;opacity:.12;filter:blur(7px);transition:opacity .7s ease,filter .7s ease}
 .sk-copy .w.on{opacity:1;filter:none}
 .sk-vid{position:absolute;left:50%;bottom:0;z-index:2;width:min(1700px,100vw);aspect-ratio:1920/800;pointer-events:none;
-  transform:translate(-50%,46%);opacity:.75;
-  transition:transform 1.8s cubic-bezier(.65,0,.35,1),opacity 1.8s ease;
+  transform:translate(-50%,4%);   /* 처음부터 제자리 — 떠오르는 움직임 없음(2026-12-10 사용자 요청) */
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 74%,transparent 100%),linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-composite:intersect}   /* 네 변 모두 어둠 속으로 흐려짐 */
-.sk.s1 .sk-vid{transform:translate(-50%,4%);opacity:1}
 .sk-vid video,.sk-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @media (prefers-reduced-motion:reduce){.sk-copy,.sk-vid,.sk-copy .w{transition:none}}
 </style>
 <section class="sk fp" id="sky" data-name="마무리">
-  <div class="sk-copy"><p aria-label="사람과 기술, 데이터가 하나의 지도 위에서 연결될 때, 운송의 내일이 열립니다.">사람과 기술, 데이터가 하나의 지도 위에서 / 연결될 때, 운송의 내일이 열립니다.</p></div>
+  <div class="sk-copy"><p aria-label="오늘 밤에도 전국의 길 위에서, 더 운반이 화물을 움직입니다.">오늘 밤에도 전국의 길 위에서, / 더 운반이 화물을 움직입니다.</p></div>
   <div class="sk-vid" aria-hidden="true"><img src="img/sk_night.jpg?v=5" alt="" loading="lazy" width="1920" height="800"><video muted loop playsinline preload="none" poster="img/sk_night.jpg?v=5" data-src="video/sk_night.mp4?v=5"></video></div>
   <script>
   (()=>{const sec=document.currentScript.parentElement,p=sec.querySelector('.sk-copy p'),v=sec.querySelector('.sk-vid video'),
@@ -478,12 +483,11 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     let tm=[];const reveal=instant=>{tm.forEach(clearTimeout);tm=[];
       ws.forEach((w,j)=>{if(instant||reduce)w.classList.add('on');else{w.classList.remove('on');tm.push(setTimeout(()=>w.classList.add('on'),250+j*140))}})};
     /* 단계 */
-    /* 단계 없음(사용자 요청: 휠 한 번 더 내려야 하는 빈 화면 없앰) — 들어오면 바로 문구 + 영상이 떠오름(1.8초), 다음 휠 = 푸터 */
+    /* 단계 없음(사용자 요청: 휠 한 번 더 내려야 하는 빈 화면 없앰) — 들어오면 바로 문구(단어마다 또렷) + 영상은 처음부터 제자리, 다음 휠 = 푸터 */
     let i=-1;
     const set=k=>{i=k;sec.classList.add('s1')};
     sec._step=()=>false;
-    sec._enter=f=>{i=1;if(f==='below'){sec.classList.add('s1');reveal(true);return}
-      sec.classList.remove('s1');void sec.offsetWidth;requestAnimationFrame(()=>sec.classList.add('s1'));reveal(false)};
+    sec._enter=f=>{i=1;sec.classList.add('s1');reveal(f==='below')};
     /* 영상: 무한 반복(한 번만 재생해 봤다가 사용자 요청으로 다시 반복). 가까이 오면 불러오고, 보이면 재생 / 벗어나면 멈춤 (동작 줄이기면 첫 장면 사진만) */
     if('IntersectionObserver' in window){
       let vis=false;const load=()=>{if(!v.src&&!reduce){v.src=v.dataset.src;v.load()}},play=()=>{if(vis&&v.src){const q=v.play();if(q)q.catch(()=>{})}};
