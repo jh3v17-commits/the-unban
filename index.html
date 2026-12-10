@@ -405,7 +405,15 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .fv-d{display:block;margin-top:10px;font-size:20px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.85)}
 /* 마지막 단계(4): 03 다음 휠 → 처음처럼 카드 3장으로 다시 나옴(영상이 가운데 카드로 줄어들고 양옆 카드가 돌아옴) → 다음 휠에 푸터 */
 .fv-mob{display:none}
-@media (prefers-reduced-motion:reduce){.fv-st,.fv-p,.fv-p video,.fv-side,.fv-head,.fv-txt li{transition:none}}
+.fv-bar{position:absolute;left:0;right:0;bottom:7vh;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
+.fv.full .fv-bar{opacity:1;transition:opacity .8s .5s}
+.fv-bar .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0}
+.fv-bar li{color:rgba(255,255,255,.5);font-size:16px;font-weight:600;transition:color .4s}
+.fv-bar li i{display:block;height:2px;margin-bottom:12px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.fv-bar li i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.fv-bar li.on,.fv-bar li.done{color:#fff}
+.fv-bar li.on i::after,.fv-bar li.done i::after{transform:none}
+@media (prefers-reduced-motion:reduce){.fv-st,.fv-p,.fv-p video,.fv-side,.fv-head,.fv-txt li,.fv-bar{transition:none}}
 </style>
 <section class="fv fp" id="service" data-name="FA 장비">
   <div class="fv-head"><div class="wrap">
@@ -416,11 +424,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   <div class="fv-st"><div class="fv-p"><video src="video/fv_1.mp4?v=2" poster="video/fv_1.jpg" muted loop playsinline preload="none" aria-label="허브를 위에서 본 영상"></video></div><div class="fv-p"><video src="video/fv_2.mp4" poster="video/fv_2.jpg" muted loop playsinline preload="none" aria-label="운송 네트워크 지도와 교차로 트럭 영상"></video></div><div class="fv-p"><video src="video/fv_3.mp4" poster="video/fv_3.jpg" muted loop playsinline preload="none" aria-label="야간 물류 터미널 영상"></video></div><img class="fv-cimg" src="img/lp_fa_auto.jpg" alt="" width="1536" height="864"><div class="fv-lab"><em>Automation</em><b>자동화 시스템</b></div></div>
   <div class="fv-side r" aria-hidden="true"><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" style="object-position:66% 50%"><div class="fv-lab"><em>Loading</em><b>상하차 시스템</b></div></div>
   <div class="fv-txt"><ul class="wrap"><li><span class="fv-no">01</span><b>컨베이어 시스템</b><span class="fv-d">끊김 없는 흐름으로 분류·이송 시간을 줄입니다.</span></li><li><span class="fv-no">02</span><b>자동화 시스템</b><span class="fv-d">데이터로 움직이는 운송 네트워크를 자동화합니다.</span></li><li><span class="fv-no">03</span><b>상하차 시스템</b><span class="fv-d">빠르고 안전한 상하차를 돕습니다.</span></li></ul></div>
+  <div class="fv-bar" aria-hidden="true"><ul class="wrap"><li><i></i><span>컨베이어 시스템</span></li><li><i></i><span>자동화 시스템</span></li><li><i></i><span>상하차 시스템</span></li></ul></div>
   <ul class="fv-mob"><li><img src="img/lp_fa_conv.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Conveyor</em><b>컨베이어 시스템</b></div></li><li><img src="img/lp_fa_auto.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Automation</em><b>자동화 시스템</b></div></li><li><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Loading</em><b>상하차 시스템</b></div></li></ul>
   <script>
   /* 단계 0 = 제목 + 카드 3장 / 1~3 = 가운데가 화면 전체 + 장비 영상 하나씩 / 4 = 다시 카드 3장으로 나옴(다음 휠은 푸터). 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 */
   (()=>{const sec=document.currentScript.parentElement,st=sec.querySelector('.fv-st'),ps=[...sec.querySelectorAll('.fv-p')],vids=ps.map(p=>p.querySelector('video')),
-      L=sec.querySelector('.fv-side.l'),R=sec.querySelector('.fv-side.r'),txt=[...sec.querySelectorAll('.fv-txt li')],
+      L=sec.querySelector('.fv-side.l'),R=sec.querySelector('.fv-side.r'),txt=[...sec.querySelectorAll('.fv-txt li')],bars=[...sec.querySelectorAll('.fv-bar li')],
       head=sec.querySelector('.fv-head .wrap'),N=ps.length,mob=()=>matchMedia('(max-width:768px)').matches;let i=0,seen=false;
     /* 카드 자리: 제목줄(.wrap) 폭을 3칸으로(사이 24px), 윗선은 제목 아래 40px, 아랫선은 화면 아래 7vh */
     const layout=()=>{if(mob())return;const r=sec.getBoundingClientRect(),w=head.getBoundingClientRect(),g=24,cw=(w.width-2*g)/3,
@@ -431,7 +440,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const play=()=>vids.forEach((v,j)=>{const on=seen&&(mob()?j===0:i>0&&i<=N&&j===cur());if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
     const set=k=>{const was=i;i=Math.max(0,Math.min(N+1,k));if(i!==was&&i>0&&i<=N)vids[i-1].currentTime=0;sec.classList.toggle('full',i>0&&i<=N);const c=Math.max(0,cur());
       ps.forEach((p,j)=>{p.classList.toggle('cur',j===c);p.classList.toggle('past',j<c);p.classList.toggle('next',j>c)});
-      txt.forEach((e,j)=>e.classList.toggle('on',j===i-1));play()};
+      [txt,bars].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===i-1)));bars.forEach((e,j)=>e.classList.toggle('done',j<i-1));play()};
     /* 카드를 눌러도 이동: 왼쪽=01 · 가운데=01부터 · 오른쪽=03 */
     [[L,1],[st,1],[R,3]].forEach(([c,k])=>c.addEventListener('click',()=>{if(i===0&&!mob())set(k)}));
     sec._step=dir=>{if(mob())return false;const k=i+dir;if(k<0||k>N+1)return false;set(k);return true};
@@ -656,7 +665,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   .fv-p video{transform:none!important}
   .fv-st .fv-lab{left:0;right:0;top:50%}
   .fv-st .fv-lab em{font-size:22px}
-  .fv-side,.fv-txt{display:none}
+  .fv-side,.fv-txt,.fv-bar{display:none}
   /* 모바일 FA: 영상 카드 없앰, 사진 3장 가운데에 영문 크게 + 한글 작게 (2026-12-10 사용자 요청) */
   .fv-st{display:none}
   .fv-mob{display:flex;flex-direction:column;gap:16px;list-style:none;width:calc(100% - 40px);margin:24px auto 0;padding:0}
