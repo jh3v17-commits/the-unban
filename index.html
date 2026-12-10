@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더 운반 | THE UNBAN — 랜딩페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 히어로 제목용 한국어 디스플레이 글꼴 (원티드 산스) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* VOICE: 신뢰감 있는 물류 기업 사이트 — 단정하고 시원하게
+   IDEA: 슬로우리프 와이어프레임(헤더·히어로·소개·2단·3카드·푸터)을 그대로 쓰고 더 운반 디자인을 입힘
+   PICTURE: 히어로 트럭 사진(원본 1920px 그대로 사용, 확대 금지)
+   COLOUR/TYPE: 네이비 #082a81 / 딥네이비 #061940 / 포인트 블루 #3e9df3, Pretendard
+   LAYOUT: 1920 기준, 콘텐츠 폭 1500 (좌우 210) */
+:root{color-scheme:light;--navy:#082a81;--deep:#061940;--blue:#3e9df3;--sky:#e9f2fd;--ink:#16203a;--muted:#5b6478;--line:#cfd8e6;
+  --wrap:min(1500px,88vw)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+/* 페이지 바깥 바탕 = 푸터 색 → 맨 아래에서 사파리가 튕기거나 1~2px 틈이 생겨도 흰색이 안 보임. 튕김 효과도 끔 */
+html{background:var(--deep);overscroll-behavior-y:none}
+body{font-family:Pretendard,"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.page{background:#fff}  /* 1920보다 넓은 화면에서도 섹션 배경이 양끝까지 꽉 차게 (폭 제한 없음) */
+.wrap{width:var(--wrap);margin:0 auto}
+.eyebrow{font-size:20px;font-weight:600;letter-spacing:.06em;color:var(--blue)}
+.h2{font-size:clamp(36px,3.1vw,56px);font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--navy)}
+/* 공통 알약 버튼 (더 운반 디자인) */
+.pill{display:inline-flex;align-items:center;gap:22px;height:64px;padding:0 8px 0 32px;border-radius:999px;font-size:22px;font-weight:600;transition:transform .25s,box-shadow .25s}
+.pill .arr{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.pill svg{width:24px;height:24px}
+.pill:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(6,25,64,.25)}
+.pill-white{background:#fff;color:var(--navy)}.pill-white .arr{background:var(--navy);color:#fff}
+.pill-navy{background:var(--navy);color:#fff}.pill-navy .arr{background:#fff;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ========== HEADER (90px) ========== -->
+<style>
+.hd{height:90px;background:transparent;position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s}
+/* 스크롤해서 내려가면: 흰 헤더 + 그림자 */
+.hd:not(.scrolled):has(.gnb:hover),.hd:not(.scrolled):has(.gnb:focus-within){background:#3e98ff}
+.hd.scrolled{background:#fff;box-shadow:0 4px 20px rgba(6,25,64,.08)}
+.hd.scrolled::after{background:#fff;border-top:1px solid #e6ecf5}
+.hd.scrolled .gnb>ul>li:hover .d1,.hd.scrolled .gnb>ul>li:focus-within .d1,.hd.scrolled .sub a:hover,.hd.scrolled .sub a:focus{color:var(--blue)}
+.hd.scrolled .admin:hover,.hd.scrolled .admin:focus{background:var(--blue);color:#fff}
+.hd .wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;width:min(1584px,92vw)}
+.hd .logo{display:flex;align-items:center;flex:none}
+.hd .logo img{height:44px;width:auto;max-width:none}
+.gnb{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+.gnb>ul{list-style:none;display:flex;height:100%}
+.gnb>ul>li{position:relative;width:176px;height:100%}
+.gnb .d1{display:flex;align-items:center;justify-content:center;height:100%;font-size:22px;font-weight:600;color:var(--navy);letter-spacing:-.04em;transition:color .2s}
+.gnb>ul>li:hover .d1,.gnb>ul>li:focus-within .d1{color:#fff}
+/* 펼침 메뉴: GNB에 올리면 전체 서브메뉴가 한 번에 펼쳐짐 */
+.hd::after{content:"";position:absolute;left:0;right:0;top:100%;height:238px;background:#3e98ff;box-shadow:0 26px 30px -16px rgba(6,25,64,.18);
+  opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;z-index:-1}
+.hd:has(.gnb:hover)::after,.hd:has(.gnb:focus-within)::after{opacity:1;visibility:visible}
+.sub{list-style:none;position:absolute;top:100%;left:0;width:100%;padding:0 0 14px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
+.gnb:hover .sub,.gnb:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.sub a{display:block;height:56px;line-height:56px;text-align:center;font-size:18px;font-weight:500;color:var(--navy);white-space:nowrap;transition:color .2s}
+.sub a:hover,.sub a:focus{color:#fff;font-weight:600}
+.util{display:flex;align-items:center;gap:22px}
+.lang{display:flex;align-items:center;gap:4px;height:34px;line-height:1;font-size:16px;font-weight:500;color:var(--navy);background:none;border:0;cursor:pointer;font-family:inherit}
+.admin{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-size:15px;font-weight:600;line-height:1;transition:background .2s,color .2s}
+.admin:hover,.admin:focus{background:#fff;color:var(--navy)}
+/* 좁은 PC 화면(769~1279px): 메뉴 칸 폭·글씨를 화면에 맞춰 줄여 로고·KR·ADMIN과 겹치지 않게 (로고 크기는 그대로 44px) */
+@media (min-width:769px) and (max-width:1279px){
+  .gnb>ul>li{width:clamp(96px,calc(23vw - 100px),176px)}
+  .gnb .d1{font-size:clamp(17px,1.75vw,22px)}
+  .sub a{font-size:15px;letter-spacing:-.03em}
+  .util{gap:14px}
+  .lang{font-size:15px}
+  .admin{height:32px;padding:0 14px;font-size:14px}
+  .hero .hero-copy h1{font-size:min(64.2px,7.6vw)}  /* 히어로 제목도 화면 양끝에 닿지 않게 */
+}
+</style>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="#" class="logo"><img src="img/logo.png" alt="CJ대한통운" width="138" height="56"></a>
+    <nav class="gnb"><ul>
+        <li><a href="#about" class="d1">회사소개</a><ul class="sub"><li><a href="#about">더 운반 소개</a></li><li><a href="#about">경영이념</a></li><li><a href="#about">연혁</a></li><li><a href="#about">오시는 길</a></li></ul></li>
+        <li><a href="#value" class="d1">사업영역</a><ul class="sub"><li><a href="#value">화물 운송</a></li><li><a href="#value">AI 스마트 배차</a></li><li><a href="#value">운임 관리</a></li></ul></li>
+        <li><a href="#service" class="d1">사업소개</a><ul class="sub"><li><a href="#service">FA 장비</a></li><li><a href="#service">컨베이어 시스템</a></li><li><a href="#service">자동화 시스템</a></li><li><a href="#service">상하차 시스템</a></li></ul></li>
+        <li><a href="#" class="d1">공지사항</a><ul class="sub"><li><a href="#">공지</a></li><li><a href="#">안내</a></li><li><a href="#">소식</a></li></ul></li>
+      </ul></nav>
+    <div class="util">
+      <button class="lang">KR <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></button>
+      <a href="#" class="admin">ADMIN</a>
+      <button class="hamb" id="hamb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- 모바일 전체 메뉴 (햄버거) -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav-top"><img src="img/logo.png" alt="CJ대한통운" height="34"><button class="mclose" id="mclose" type="button" aria-label="메뉴 닫기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul class="macc" id="macc"></ul>
+  <div class="mnav-foot"><a href="#" class="admin">ADMIN</a><span>KR</span></div>
+</div>
+
+<!-- ========== HERO : 트럭이 오른쪽에서 들어와 멈추는 인트로 ========== -->
+<style>
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#3e98ff}
+/* 제목: 헤더와 무대(로고) 사이 빈 하늘 가운데 */
+/* 피그마 히어로 원본(1920×1517)을 확대 없이 그대로, 아래 기준으로 배치 */
+/* 무대 1920×1080: 배경 / 로고 / 트럭 레이어 — 모두 원본 크기(확대 없음). 아래 125px는 도로라 잘라냄 */
+.stage-wrap{display:contents}
+/* 화면 폭이 1680px보다 좁으면(맥북 등) 무대 전체를 --s 비율로 축소 — 로고 양끝이 잘리지 않게. 확대는 절대 안 함(최대 1) */
+.stage{position:absolute;left:50%;bottom:-120px;width:1920px;height:1080px;transform-origin:50% 960px;transform:translateX(calc(-50% - 1px)) scale(var(--s,1))}
+.stage img{position:absolute;max-width:none}
+.stage .bg{left:0;top:0;width:1920px;height:1080px}
+/* 1920보다 넓은 화면: 같은 배경을 좌우로 뒤집어 이어 붙임(확대 없음) → 하늘·풀·도로가 끊김 없이 양끝까지 */
+.stage .bg-l{left:-1920px;transform:scaleX(-1)}.stage .bg-r{left:1920px;transform:scaleX(-1)}
+.stage .logo-unban{left:171px;top:303px;width:1591px;height:434px}
+.stage .truck{left:409px;top:583px;width:1108px;height:356px}
+.stage .tshadow{position:absolute;left:400px;top:912px;width:1130px;height:36px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(18,22,30,.55),rgba(18,22,30,.25) 60%,transparent);filter:blur(2px)}
+/* 편집기에서 맞춘 위치 (제목·버튼 따로) */
+.hero-btn{position:absolute;left:50%;top:306px;z-index:3;transform:translateX(-50%);height:40px;padding:0 5px 0 18px;gap:12px;font-size:16px}
+.hero-btn .arr{width:30px;height:30px}.hero-btn svg{width:16px;height:16px}
+.hero-btn:hover{transform:translateX(-50%) translateY(-3px)}
+.hero-copy h1{position:absolute;left:50%;top:126px;z-index:3;transform:translateX(-50%);text-align:center;color:#fff;font-size:64.2px;font-weight:600;line-height:1.17;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 2px 8px rgba(6,25,64,.25),0 6px 30px rgba(6,25,64,.3)}
+/* 인트로 영상 (PC만, video/intro.mp4 · 8.2초 · 소리 없음)
+   영상 마지막 장면 = 트레일러가 화면을 가득 덮은 순간 → 끝나면 그 장면을 원본 트레일러 속도(0.29초)로 오른쪽으로 밀어내며
+   뒤에 있던 진짜 히어로가 드러남. 그다음 제목·버튼이 나타남. 화면 크기와 상관없이 히어로 위치가 정확히 맞음 */
+.hero-intro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;z-index:4;background:#fff}
+.hero-intro.out{transform:translateX(100%);transition:transform .29s linear}
+.hero .hero-copy{transition:opacity .7s ease .25s}
+.hero.intro .hero-copy{opacity:0;transition:none}
+/* 한국어 제목: 원티드 산스 · 조금 더 굵고 촘촘하게 · '더 운반'만 살짝 강조 */
+.hero-copy h1{font-family:"Wanted Sans Variable","Wanted Sans",Pretendard,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.22}
+.hero-copy h1 .hl{font-weight:800}
+
+</style>
+<section class="hero fp" id="home" data-name="홈">
+  <div class="stage-wrap">
+  <div class="stage" role="img" aria-label="the unban 로고 앞을 달리는 더 운반 트럭">
+    <img class="bg" src="img/hero_bg.png" alt="" width="1920" height="1080">
+    <img class="bg bg-l" src="img/hero_bg.png" alt="" width="1920" height="1080"><img class="bg bg-r" src="img/hero_bg.png" alt="" width="1920" height="1080">
+    <img class="logo-unban" src="img/logo_unban.png" alt="" width="1591" height="434">
+    <div class="tshadow"></div>
+    <img class="truck" src="img/truck.png" alt="" width="1108" height="356">
+  </div>
+  </div>
+  <div class="hero-copy">
+    <h1>사람과 기술, 데이터를 연결해<br>운송의 내일을 여는 <span class="hl">더 운반.</span></h1>
+    <a href="#about" class="pill pill-white hero-btn">회사소개 <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
+  </div>
+  <video class="hero-intro" muted playsinline preload="auto" aria-hidden="true"></video>
+  <script>
+  /* 인트로 영상: PC(769px 이상)에서만, 페이지 처음 열 때 한 번 재생. 모바일·동작 줄이기 설정·자동재생 막힘이면 바로 히어로 */
+  (()=>{
+    const hero=document.currentScript.parentElement,v=hero.querySelector('.hero-intro');
+    const skip=()=>{hero.classList.remove('intro');v.remove()};
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){skip();return}   /* PC·모바일 모두 재생 (동작 줄이기 설정이면 건너뜀) */
+    hero.classList.add('intro');
+    v.poster='video/intro_poster.jpg';v.src='video/intro.mp4';
+    /* 영상 위치: 파란 도로 장면(영상 높이 1508 중 y 364~1129, 가운데 746)이 헤더 아래 남은 화면의 정중앙에 오도록 → 도로 위아래 여백이 같아짐 */
+    const hd=document.getElementById('hd');
+    const place=()=>{const W=v.clientWidth,H=v.clientHeight,hh=hd?hd.offsetHeight:0,k=Math.max(W/1920,H/1508);
+      let ty=hh+(H-hh)/2-746*k; ty=Math.min(0,Math.max(H-1508*k,ty));   /* 영상 밖 빈 곳이 생기지 않게 */
+      v.style.objectPosition='50% '+ty.toFixed(1)+'px'};
+    place(); addEventListener('resize',()=>{if(v.isConnected)place()});
+    let done=false;
+    const finish=()=>{if(done)return;done=true;
+      v.classList.add('out');hero.classList.remove('intro');
+      setTimeout(()=>v.remove(),600)};
+    v.addEventListener('ended',finish);
+    v.addEventListener('error',()=>{if(!done){done=true;skip()}});
+    const p=v.play();if(p)p.catch(()=>{if(!done){done=true;skip()}});
+    setTimeout(finish,20000);   /* 혹시 영상이 멈춰도 20초 뒤엔 히어로로 */
+  })();
+  </script>
+</section>
+
+<!-- ========== ABOUT : KPC 서비스 섹션 방식 — 사진이 섹션 전체를 덮고, 스크롤(휠 1번)마다 카드가 한 칸씩 올라오며 켜지고 배경 사진이 바뀜 ========== -->
+<style>
+.about{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--deep);color:#fff}
+/* 배경 사진: 카드마다 1장 (about = 차주, about_day = AI 배차·낮 도로(밝은 사진), about_3 = 화주·창고) */
+.ab-bgs{position:absolute;inset:0}
+.ab-bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 1.6s ease}
+.ab-bgs img.on{opacity:1;transform:scale(1)}
+.about::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,25,64,.8) 0%,rgba(6,25,64,.55) 45%,rgba(6,25,64,.3) 100%)}
+.ab-wrap{position:relative;z-index:2;height:100%}
+.ab-txt{position:absolute;left:0;top:50%;transform:translateY(-40%);max-width:44%}
+.about .eyebrow{color:#6fb8ff}
+.about .h2{margin:14px 0 26px;color:#fff;font-size:clamp(40px,4.4vw,64px);line-height:1.2}
+.about p{font-size:20px;line-height:1.7;color:rgba(255,255,255,.82)}
+.about p em{font-style:normal;font-weight:700;color:#fff}
+/* 오른쪽 카드 띠: 지그재그로 놓인 카드들이 휠 1번마다 한 칸(--step)씩 위로 올라감 */
+.ab-cards{list-style:none;--cw:clamp(250px,19vw,370px);--ch:clamp(330px,54vh,450px);--gap:30px;--step:calc(var(--ch) * .62);--i:0;
+  position:absolute;top:0;right:0;width:calc(var(--cw) * 2 + var(--gap));height:100%}
+.ab-cards>li{position:absolute;width:var(--cw);height:var(--ch);top:calc(max(150px,18vh) + (var(--n) - var(--i)) * var(--step));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:34px 34px;border-radius:28px;color:#fff;cursor:pointer;
+  background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);
+  transition:top .75s cubic-bezier(.65,0,.35,1),background .45s,color .45s,border-color .45s}
+.ab-cards>li:nth-child(odd){left:0}.ab-cards>li:nth-child(even){left:calc(var(--cw) + var(--gap))}
+.ab-cards>li:nth-child(1){--n:0}.ab-cards>li:nth-child(2){--n:1}.ab-cards>li:nth-child(3){--n:2}
+.ab-cards strong{position:relative;align-self:flex-start;font-size:clamp(36px,3vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.ab-cards strong::after{content:"";position:absolute;top:2px;right:-13px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.ab-cards b{display:block;margin:12px 0 10px;font-size:20px;font-weight:700}
+.ab-cards span{font-size:16px;line-height:1.6;opacity:.8}
+.ab-cards>li.on{background:rgba(255,255,255,.8);border-color:rgba(255,255,255,.6);color:#222}
+.ab-cards>li.on strong,.ab-cards>li:hover strong{color:var(--navy)}
+.ab-cards>li.on span{color:#222;font-weight:300;opacity:1}
+/* 마우스를 올리면(KPC처럼) 카드가 밝아지고 아래에 부가 설명이 펼쳐짐 — 카드 자리는 그대로 */
+/* KPC와 같은 값: 켜진·호버 카드 = 흰색 80% + 흐림 11px, 글자 #222 */
+.ab-cards>li:hover{background:rgba(255,255,255,.8);border-color:rgba(255,255,255,.6);color:#222}
+.ab-cards>li:hover span{color:#222;font-weight:300;opacity:1}
+.ab-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1),opacity .35s}
+.ab-more ul{overflow:hidden;list-style:none;min-height:0}
+.ab-more li{position:relative;padding-left:14px;font-size:15px;line-height:1.5;color:var(--ink)}
+.ab-more li:first-child{margin-top:16px;padding-top:16px;border-top:1px solid rgba(8,42,129,.15)}
+.ab-more li+li{margin-top:7px}
+.ab-more li::before{content:"";position:absolute;left:0;top:calc(.75em - 2px);width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.ab-more li:first-child::before{top:calc(16px + .75em - 2px)}
+.ab-cards>li:hover .ab-more,.ab-cards>li:focus-within .ab-more{grid-template-rows:1fr;opacity:1}
+</style>
+<section class="about fp" id="about" data-name="경영이념">
+  <div class="ab-bgs">
+    <img class="on" src="img/about.jpg" alt="물류센터에 정차한 더 운반 트럭" width="2560" height="1351" style="object-position:60% 75%">
+    <img src="img/about_day.jpg" alt="맑은 날 고속도로를 달리는 화물 트럭" width="1536" height="864" style="object-position:70% 60%">
+    <img src="img/about_3.jpg" alt="화물이 쌓인 물류창고 내부" width="1536" height="864" style="object-position:70% 60%">
+  </div>
+  <div class="wrap ab-wrap">
+    <div class="ab-txt">
+      <span class="eyebrow">OUR PHILOSOPHY</span>
+      <h2 class="h2">AI혁신으로 지속가능한<br>성장을 이끕니다</h2>
+      <p>더 합리적이고 효율적인 <em>운송 가치를</em> 만듭니다.</p>
+    </div>
+    <ul class="ab-cards">
+      <li class="on"><strong>7만+</strong><b>누적 가입 차주</b><span>전국 차주 네트워크로<br>언제 어디서나 빠르게 배차</span><div class="ab-more"><ul><li>전국 단위 실시간 배차 매칭</li><li>앱 하나로 운행부터 정산까지</li><li>빈 차 운행은 줄이고 수익은 높게</li></ul></div></li>
+      <li><strong>80%+</strong><b>자동배차 성공률</b><span>AI 자동배차로<br>기다림 없이 바로 연결</span><div class="ab-more"><ul><li>화물·차량 조건 자동 매칭</li><li>데이터 기반 적정 운임 추천</li><li>24시간 배차 현황 실시간 확인</li></ul></div></li>
+      <li><strong>7,000+</strong><b>누적 가입 화주사</b><span>제조·유통·식품까지<br>다양한 화주가 함께합니다</span><div class="ab-more"><ul><li>기업 전용 운송 관리 화면</li><li>세금계산서·정산 자동 처리</li><li>운송 이력·비용 한눈에 확인</li></ul></div></li>
+    </ul>
+  </div>
+  <script>
+  /* 섹션 안 단계(카드 3장). 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 → 다음 카드가 있으면 카드만 넘기고 섹션은 그대로 */
+  (()=>{const sec=document.currentScript.parentElement,list=sec.querySelector('.ab-cards'),cards=[...list.children],
+      bgs=[...sec.querySelectorAll('.ab-bgs img')],N=cards.length;let i=0;
+    const set=k=>{i=Math.max(0,Math.min(N-1,k));list.style.setProperty('--i',i);
+      cards.forEach((c,j)=>c.classList.toggle('on',j===i));bgs.forEach((b,j)=>b.classList.toggle('on',j===i))};
+    sec._step=dir=>{if(matchMedia('(max-width:768px)').matches)return false;const k=i+dir;if(k<0||k>=N)return false;set(k);return true};
+    sec._enter=from=>set(from==='below'?N-1:0);
+    cards.forEach((c,j)=>c.addEventListener('click',()=>set(j)));})();
+  </script>
+</section>
+
+<!-- ========== FA 장비 : KPC '컨설팅' 카드 스택 — 휠 1번마다 다음 카드가 아래에서 올라와 앞 카드를 덮고, 앞 카드는 살짝 작아지며 흐려짐 ========== -->
+<style>
+.svc{height:100vh;min-height:640px;padding:130px 0 40px;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.svc .wrap{width:var(--wrap);flex:1;display:flex;flex-direction:column}
+.svc-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px}
+.svc-hd .h2{margin-top:6px;font-size:clamp(40px,4.4vw,64px)}   /* KPC 64px */
+.fa-dots{display:flex;gap:14px;align-items:center;padding:0 6px 12px 0}
+.fa-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#c9d1de;cursor:pointer;position:relative;transition:background .25s}
+.fa-dots button.on{background:var(--blue)}
+.fa-dots button.on::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--blue);border-radius:50%}
+/* 카드 더미: 카드가 같은 자리에 겹쳐 있음 (KPC처럼 둥근 모서리 — 사용자 요청으로 이 카드만 예외) */
+.fa-stack{position:relative;flex:1;max-height:600px}
+.fa-card{position:absolute;inset:0;overflow:hidden;border-radius:28px;display:grid;grid-template-columns:minmax(280px,34%) 1fr;grid-template-rows:auto 1fr;gap:0 48px;padding:clamp(40px,6vh,64px) clamp(48px,5.5vw,90px);color:#fff;background:var(--deep);
+  transform:translateY(calc(100vh - 100px));transform-origin:50% 0;transition:transform .85s cubic-bezier(.65,0,.35,1)}
+.fa-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fa-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,25,64,.82),rgba(6,25,64,.5)),linear-gradient(0deg,rgba(6,25,64,.6),transparent 45%)}
+/* 뒤로 밀린 카드: 흰 막이 덮이며 흐려짐 */
+.fa-card::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .85s;pointer-events:none}
+.fa-card{isolation:isolate}
+.fa-card.on{transform:none}
+.fa-card.past{transform:scale(.96);}
+.fa-card.past::after{opacity:.55}
+.fa-card:nth-child(1){z-index:1}.fa-card:nth-child(2){z-index:2}.fa-card:nth-child(3){z-index:3}
+.fa-no{display:flex;align-items:baseline;gap:12px;font-size:18px;font-weight:700;color:#6fb8ff;letter-spacing:.06em}
+.fa-no i{font-style:normal;font-weight:500;font-size:15px;color:rgba(255,255,255,.6);letter-spacing:.14em}
+/* KPC 컨설팅 카드 글씨 크기 그대로: 제목 28/700 · 항목 22/500 · 설명 24/200 · VIEW MORE 18 */
+.fa-l h3{margin-top:12px;font-size:28px;font-weight:700;line-height:1.4}
+.fa-l ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.fa-l li{font-size:22px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.55)}
+.fa-r{padding-top:30px}
+.fa-r p{font-size:24px;font-weight:200;line-height:1.5;color:#fff}
+/* 아래쪽 특징 3칸 */
+.fa-feat{grid-column:1/-1;align-self:end;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:26px;border-top:1px solid rgba(255,255,255,.28)}
+.fa-feat b{display:block;font-size:22px;font-weight:600}
+.fa-feat span{display:block;margin-top:6px;font-size:18px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.82)}
+/* 카드가 올라온 뒤 글이 살짝 떠오름 */
+.fa-l,.fa-r,.fa-feat{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.fa-card.on .fa-l,.fa-card.on .fa-r,.fa-card.on .fa-feat,.fa-card.past .fa-l,.fa-card.past .fa-r,.fa-card.past .fa-feat{opacity:1;transform:none;transition-delay:.45s}
+.fa-more{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;margin-top:28px;border-radius:25px;font-size:18px;font-weight:400;letter-spacing:.04em;color:#fff;
+  background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .25s}
+.fa-more:hover{background:rgba(255,255,255,.28)}
+.fa-more svg{transition:transform .25s}.fa-more:hover svg{transform:translateX(4px)}
+</style>
+<section class="svc fp" id="service" data-name="FA 장비">
+  <div class="wrap">
+    <div class="svc-hd"><div><span class="eyebrow">FA EQUIPMENT</span><h2 class="h2">FA 장비</h2></div><p class="fa-dots"><button type="button" class="on" aria-label="컨베이어 시스템"></button><button type="button" aria-label="자동화 시스템"></button><button type="button" aria-label="상하차 시스템"></button></p></div>
+    <div class="fa-stack">
+      <article class="fa-card on">
+        <img src="img/lp_fa_conv.jpg" alt="컨베이어 시스템" width="1536" height="864">
+        <div class="fa-l"><span class="fa-no">01<i>CONVEYOR SYSTEM</i></span><h3>컨베이어 시스템</h3><ul><li>분류 컨베이어</li><li>이송 라인</li></ul></div>
+        <div class="fa-r"><p>끊김 없는 화물 흐름으로 분류·이송 시간을 줄이고, <br>물류 현장의 처리 속도와 정확도를 높입니다.</p><a href="#" class="fa-more">VIEW MORE <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <ul class="fa-feat"><li><b>자동 분류</b><span>바코드 인식으로 목적지별 자동 분류</span></li><li><b>연속 이송</b><span>끊김 없는 라인으로 대기 시간 최소화</span></li><li><b>실시간 모니터링</b><span>라인 상태를 화면으로 한눈에 확인</span></li></ul>
+      </article>
+      <article class="fa-card">
+        <img src="img/lp_fa_auto.jpg" alt="자동화 시스템" width="1536" height="864">
+        <div class="fa-l"><span class="fa-no">02<i>AUTOMATION SYSTEM</i></span><h3>자동화 시스템</h3><ul><li>AMR 무인 운반</li><li>스마트 창고</li></ul></div>
+        <div class="fa-r"><p>무인 운반 로봇으로 창고 안 이동을 자동화하여, <br>사람의 수고는 줄이고 작업 효율은 높입니다.</p><a href="#" class="fa-more">VIEW MORE <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <ul class="fa-feat"><li><b>무인 운반</b><span>AMR 로봇이 지정 위치까지 스스로 이동</span></li><li><b>스마트 동선</b><span>최적 경로 계산으로 이동 거리 단축</span></li><li><b>24시간 운영</b><span>교대 없이 밤낮으로 멈추지 않는 작업</span></li></ul>
+      </article>
+      <article class="fa-card">
+        <img src="img/lp_fa_load.jpg" alt="상하차 시스템" width="1536" height="864">
+        <div class="fa-l"><span class="fa-no">03<i>LOADING SYSTEM</i></span><h3>상하차 시스템</h3><ul><li>도크 운영</li><li>지게차 상하차</li></ul></div>
+        <div class="fa-r"><p>도크와 지게차 운영을 체계화하여 <br>빠르고 안전한 상하차를 돕습니다.</p><a href="#" class="fa-more">VIEW MORE <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <ul class="fa-feat"><li><b>도크 예약</b><span>차량 도착 시간에 맞춘 도크 자동 배정</span></li><li><b>안전 상하차</b><span>숙련된 지게차 운영과 안전 수칙 관리</span></li><li><b>적재 최적화</b><span>화물 크기에 맞춘 효율적인 적재 배치</span></li></ul>
+      </article>
+    </div>
+  </div>
+  <script>
+  /* 휠 1번 = 다음 카드가 올라와 덮음 (마지막 카드 다음엔 다음 섹션). 점을 눌러도 이동 */
+  (()=>{const sec=document.currentScript.parentElement,cards=[...sec.querySelectorAll('.fa-card')],dots=[...sec.querySelectorAll('.fa-dots button')];let cur=0;
+    const show=(i,instant)=>{cur=i;
+      if(instant)cards.forEach(c=>c.style.transition='none');
+      cards.forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('past',j<i)});
+      dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+      if(instant){cards[0].offsetHeight;cards.forEach(c=>c.style.transition='')}};
+    dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));
+    sec._step=dir=>{if(matchMedia('(max-width:768px)').matches)return false;const k=cur+dir;if(k<0||k>=cards.length)return false;show(k);return true};
+    sec._enter=from=>show(from==='below'?cards.length-1:0,true);})();
+  </script>
+</section>
+
+<!-- ========== 운임 경쟁력 : KPC 'THEME' 섹션 크기·정렬 그대로 (1470 화면 기준: 제목 64px / 칸 348px 3개를 오른쪽 3/4에 / 아이콘 130px / 소제목 34px / 설명 20px / 링크 20px) ========== -->
+<style>
+/* 배경: 푸터(딥네이비 #061940)와 구분되도록 브랜드 네이비 #082a81 + 은은한 빛 */
+.vsec{--vbg:#082a81;position:relative;min-height:100vh;padding:150px 0 40px;display:flex;align-items:center;color:#fff;
+  background:radial-gradient(70% 90% at 85% 15%,rgba(62,157,243,.35),transparent 60%),linear-gradient(180deg,#082a81 0%,#0a33a0 100%)}
+.vsec .eyebrow{color:#6fb8ff;font-size:20px;font-weight:600}
+.vs-hd .h2{color:#fff;font-size:clamp(40px,4.4vw,64px);font-weight:700;line-height:1.2;margin-top:10px}
+/* 화면을 4칸으로 나눠 오른쪽 3칸에 하나씩 (KPC: x 388 / 735 / 1083, 폭 348) */
+.vs-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,5vh,56px) 0 0 25%}
+.vs-list>li{padding-right:60px;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.vs-list>li:nth-child(2){transition-delay:.15s}.vs-list>li:nth-child(3){transition-delay:.3s}
+.vsec.in .vs-list>li{opacity:.38;transform:none}
+.vsec.in .vs-list>li.on{opacity:1}
+.vs-list .tt{display:block;margin-top:20px;font-size:34px;font-weight:700;line-height:1.2}
+.vs-list .st{font-size:20px;font-weight:300;line-height:1.4;color:#ddd;margin-top:8px}
+.vs-link{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.vs-link li{font-size:20px;font-weight:400;line-height:1.4;color:rgba(255,255,255,.62)}
+.vs-list>li.on .vs-link li{color:rgba(255,255,255,.85)}
+/* 아이콘 130px — 모양 안을 가로 줄무늬로 채운 KPC 스타일 */
+.vi{display:block;width:130px;height:130px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vi .sl{stroke:var(--blue);stroke-width:2;stroke-dasharray:64;stroke-dashoffset:0}
+.vi .rim,.vi .arw path,.vi .ln{stroke:#fff;stroke-width:2.6}
+.vs-list>li:not(.on) .sl{stroke:#fff}
+/* 방패·그래프는 선 대신 면으로 채움 */
+.vi .fil{fill:var(--blue);stroke:none}
+.vs-list>li:not(.on) .fil{fill:#fff}
+.vi-safe .chk{stroke:#fff;stroke-width:4}
+.vs-list>li:not(.on) .vi-safe .chk{stroke:#082a81}
+/* 움직임: 고른 칸(.on)의 아이콘만 */
+.vsec.in .vs-list>li.on .vi-cost .sl{animation:viSweep 2.6s cubic-bezier(.6,0,.3,1) infinite;animation-delay:var(--d)}
+.vsec.in .vs-list>li.on .vi-cost .arw{animation:viDown 1.3s ease-in-out infinite}
+.vi-safe .shg{transform-box:fill-box;transform-origin:50% 50%}
+.vsec.in .vs-list>li.on .vi-safe .shg{animation:viFlip 4.5s cubic-bezier(.45,0,.55,1) infinite}
+.vi-tech .b1,.vi-tech .b2,.vi-tech .b3{transform-box:fill-box;transform-origin:50% 100%}
+.vsec.in .vs-list>li.on .vi-tech .b1{animation:viBar 2.6s ease-in-out infinite}
+.vsec.in .vs-list>li.on .vi-tech .b2{animation:viBar 2.6s ease-in-out .15s infinite}
+.vsec.in .vs-list>li.on .vi-tech .b3{animation:viBar 2.6s ease-in-out .3s infinite}
+.vi-tech .ln{stroke-dasharray:60}
+.vsec.in .vs-list>li.on .vi-tech .ln{animation:viLine 2.6s ease-in-out infinite}
+@keyframes viSweep{0%{stroke-dashoffset:64}40%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-64}}
+@keyframes viDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes viFlip{0%{transform:perspective(200px) rotateY(0)}45%,100%{transform:perspective(200px) rotateY(360deg)}}
+@keyframes viBar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes viLine{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
+@media (prefers-reduced-motion:reduce){.vsec .vi *{animation:none!important}.vs-list>li{opacity:1;transform:none}}
+</style>
+<section class="vsec fp" id="value" data-name="운임 경쟁력">
+  <div class="wrap">
+    <div class="vs-hd"><span class="eyebrow">OUR VALUE</span><h2 class="h2">운임 경쟁력을 만드는<br>세 가지 방식</h2></div>
+    <ul class="vs-list">
+      <li class="on"><svg class="vi vi-cost" viewBox="0 0 64 64" aria-hidden="true">
+  <defs><clipPath id="cpCoin"><circle cx="26" cy="30" r="22"/></clipPath></defs>
+  <g clip-path="url(#cpCoin)" class="stp"><path class="sl" style="--d:0.00s" d="M0 8H64"/><path class="sl" style="--d:0.06s" d="M0 12H64"/><path class="sl" style="--d:0.12s" d="M0 16H64"/><path class="sl" style="--d:0.18s" d="M0 20H64"/><path class="sl" style="--d:0.24s" d="M0 24H64"/><path class="sl" style="--d:0.30s" d="M0 28H64"/><path class="sl" style="--d:0.36s" d="M0 32H64"/><path class="sl" style="--d:0.42s" d="M0 36H64"/><path class="sl" style="--d:0.48s" d="M0 40H64"/><path class="sl" style="--d:0.54s" d="M0 44H64"/><path class="sl" style="--d:0.60s" d="M0 48H64"/><path class="sl" style="--d:0.66s" d="M0 52H64"/></g>
+  <circle class="rim" cx="26" cy="30" r="22"/>
+  <g class="arw"><path d="M56 30v22M49 45l7 7 7-7"/></g>
+</svg><b class="tt">비용 확실성</b><p class="st">감이 아닌 데이터로 <br>확실히 줄어드는 운임</p><ul class="vs-link"><li>데이터 기반 운임 산정</li><li>투명한 비용 구조</li><li>정산 자동화</li></ul></li>
+      <li><svg class="vi vi-safe" viewBox="0 0 64 64" aria-hidden="true">
+  <g class="shg"><path class="fil" d="M32 4l22 8v16c0 16-10 26-22 31C20 54 10 44 10 28V12z"/>
+  <path class="chk" d="M22 31l7 7 14-15"/></g>
+</svg><b class="tt">운송 안전성</b><p class="st">어떤 비즈니스든, <br>어떤 화물이든</p><ul class="vs-link"><li>검증된 차주 네트워크</li><li>화물 사고 대응 체계</li><li>실시간 운송 추적</li></ul></li>
+      <li><svg class="vi vi-tech" viewBox="0 0 64 64" aria-hidden="true">
+  <rect class="fil b1" x="6" y="42" width="13" height="16" rx="1.5"/><rect class="fil b2" x="25.5" y="32" width="13" height="26" rx="1.5"/><rect class="fil b3" x="45" y="22" width="13" height="36" rx="1.5"/>
+  <path class="ln" d="M8 32l18-10 9 4 19-16"/><path class="ln hd" d="M46 9h9v9"/>
+</svg><b class="tt">기술 기반 운영</b><p class="st">실제 데이터와 현장 경험으로 <br>찾아낸 절감 포인트</p><ul class="vs-link"><li>AI 자동배차</li><li>운임 데이터 분석</li><li>현장 기반 운영 개선</li></ul></li>
+    </ul>
+  </div>
+  <script>
+  /* 보이면 시작 · 한 칸씩 돌아가며 밝아짐(3.5초) · 마우스를 올리면 그 칸 */
+  (()=>{const sec=document.currentScript.parentElement,items=[...sec.querySelectorAll('.vs-list>li')];let i=0,t=0,hold=false;
+    const set=k=>{i=k;items.forEach((e,j)=>e.classList.toggle('on',j===k))};
+    const loop=()=>{clearInterval(t);t=setInterval(()=>{if(!hold)set((i+1)%items.length)},3500)};
+    items.forEach((e,j)=>{e.addEventListener('mouseenter',()=>{hold=true;set(j)});e.addEventListener('mouseleave',()=>{hold=false;loop()});e.addEventListener('click',()=>set(j))});
+    if(!('IntersectionObserver' in window)){sec.classList.add('in');loop();return}
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');loop();o.disconnect()}}),{threshold:.3}).observe(sec);})();
+  </script>
+</section>
+
+<!-- ========== FOOTER : KPC 푸터 정렬 (위: 링크 ↔ 계열사 / 아래: 로고 + 회사 정보 ↔ 저작권) — 요소는 기존 그대로 ========== -->
+<style>
+.ft{background:var(--deep);color:#fff;padding:56px 0 60px}
+.ft .wrap{display:grid;grid-template-columns:1fr auto;grid-template-areas:"links family" "logo ." "info copy";align-items:center;row-gap:0;column-gap:60px;width:min(1584px,92vw)}
+.ft .links{grid-area:links;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:17px;font-weight:500}
+.ft .links a{opacity:.85}
+.ft .links a:first-child{color:#6fb8ff;font-weight:700;opacity:1}   /* 개인정보처리방침 강조 (KPC처럼) */
+.ft .links a:hover{opacity:1;color:var(--blue)}
+.family{grid-area:family;justify-self:end;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 22px;white-space:nowrap}
+.family:hover{background:#fff;color:var(--deep)}
+.ft .flogo{grid-area:logo;width:auto;height:44px;max-width:none;margin:64px 0 26px}  /* 헤더 로고와 같은 크기 */
+.info{grid-area:info;font-size:15px;line-height:1.9;color:rgba(255,255,255,.72)}
+.info .sep{display:inline-block;width:1px;height:12px;background:rgba(255,255,255,.35);margin:0 14px;vertical-align:middle}
+.info a:hover{color:var(--blue)}
+.ft .copy{grid-area:copy;align-self:end;justify-self:end;font-size:13px;color:rgba(255,255,255,.45);white-space:nowrap}
+</style>
+<footer class="ft fp" data-name="회사 정보">
+  <div class="wrap">
+    <div class="links"><a href="#">개인정보처리방침</a><a href="#">법적고지</a><a href="#">약관및운영방침</a><a href="#">사이트맵</a></div>
+    <a href="#" class="family">그룹계열사 바로가기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+    <img class="flogo" src="img/logo_white.png" alt="CJ대한통운" width="138" height="56">
+    <div class="info">
+      CJ대한통운(주)<span class="sep"></span>사업자등록번호 : 110-81-05034<span class="sep"></span>대표자 : 신영수<br>
+      주소 : 서울특별시 종로구 종로5길 7, Tower 8 (우)03157<span class="sep"></span>챗봇 상담 : 24시간 <a href="https://www.cjlogistics.com/ko/business/theunban" target="_blank" style="text-decoration:underline">(챗봇 상담 바로가기)</a><br>
+      고객센터 : 1588-1255 [평일 09:00~18:00 / 토요일, 공휴일 09:00~13:00 / 일요일 09:00~13:00 (채팅 상담)]
+    </div>
+    <div class="copy">COPYRIGHT 2025 BY CJ Logistics Corporation ALL RIGHTS RESERVED.</div>
+  </div>
+</footer>
+
+</div>
+
+
+<style>
+/* 햄버거 (PC에서는 숨김) */
+.hamb{display:none;width:36px;height:36px;border:0;background:none;cursor:pointer;padding:11px 9px;flex-direction:column;justify-content:space-between}
+.hamb span{display:block;height:1.8px;border-radius:2px;background:var(--navy)}
+.mnav{display:none}
+@media (max-width:768px){
+  .hamb{display:flex}
+  .gnb{display:none!important}
+  .util .lang{display:none}
+  .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .mnav.open{transform:none;visibility:visible}
+  .mnav-top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+  .mnav-top img{height:34px;width:auto}
+  .mclose{width:44px;height:44px;border:0;background:none;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+  .macc{list-style:none;flex:1;overflow:auto;padding:8px 0}
+  .macc>li{border-bottom:1px solid #eef1f6}
+  .macc .m1{width:100%;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;border:0;background:none;font:inherit;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer;text-align:left}
+  .macc .m1 svg{transition:transform .25s}
+  .macc li.on .m1{color:var(--blue)}.macc li.on .m1 svg{transform:rotate(180deg)}
+  .macc .m2{list-style:none;display:none;padding:0 0 12px;background:#f5f8fd}
+  .macc li.on .m2{display:block}
+  .macc .m2 a{display:block;padding:12px 32px;font-size:15px;color:var(--ink)}
+  .macc .m2 a:active{color:var(--blue)}
+  .mnav-foot{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 28px;color:var(--navy);font-weight:600}
+  body.lock{overflow:hidden}
+  .hero-copy{padding-top:88px!important}
+}
+</style>
+<!-- ========== 모바일 웹 (768px 이하) ========== -->
+<style>
+@media (max-width:768px){
+  /* 헤더: 1줄 로고·KR·ADMIN / 2줄 메뉴 (피그마 모바일 시안 구조) */
+  .hd{height:auto}
+  .hd .wrap{flex-wrap:nowrap;height:56px;width:100%;padding:0 10px 0 16px;align-items:center}
+  .hd .logo img{height:30px}
+  .util{gap:6px;align-items:center}.lang{font-size:13px;height:28px}.admin{height:26px;padding:0 12px;font-size:12px}
+  .gnb{position:static;transform:none;width:100%;height:42px;order:3}
+  .gnb>ul{justify-content:space-between}
+  .gnb>ul>li{width:auto;flex:1}
+  .gnb .d1{font-size:15px;letter-spacing:-.03em}
+  .sub,.hd::after{display:none!important}
+  .hd:not(.scrolled):has(.gnb:hover){background:transparent}
+  .hd.scrolled .gnb>ul>li:hover .d1{color:var(--navy)}
+  .dots{display:none!important}
+
+  /* 히어로: 제목·버튼은 위에, 사진은 화면 폭에 맞춰 축소(확대 없음) */
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .hero-copy{order:1;position:relative;z-index:3;padding:112px 16px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .hero-copy h1{position:static;transform:none;font-size:clamp(22px,6.4vw,40px)!important;white-space:normal}
+  .hero-btn{position:static;transform:none;height:34px;font-size:13px;padding:0 4px 0 14px;gap:10px}
+  .hero-btn .arr{width:26px;height:26px}.hero-btn svg{width:14px;height:14px}
+  .hero-btn:hover{transform:translateY(-2px)}
+  .stage-wrap{order:2;display:block;position:relative;height:calc(700px * var(--k,.23));overflow:hidden;margin-top:8px}
+  .stage{left:calc(50% - 960px);top:0;bottom:auto;transform-origin:50% 0;transform:scale(var(--k,.23)) translateY(-260px)}
+
+  /* 공통 */
+  .wrap{width:calc(100% - 40px)}
+  .eyebrow{font-size:13px}
+  .h2{font-size:28px}
+
+  /* 경영이념: 사진 배경 위에 글 → 카드 3장 세로로 (스크롤 모션 없음) */
+  .about{height:auto;min-height:0;padding:56px 0}
+  .ab-wrap{height:auto;display:flex;flex-direction:column;gap:28px}
+  .ab-txt{position:static;transform:none;max-width:none}
+  .about::before{background:linear-gradient(180deg,rgba(6,25,64,.8),rgba(6,25,64,.55))}
+  .about .h2{font-size:28px;margin:6px 0 14px}
+  .about p{font-size:15px}
+  .ab-cards{position:static;width:auto;height:auto;display:flex;flex-direction:column;gap:12px}
+  .ab-cards>li{position:static;width:auto;height:auto;padding:20px 22px;border-radius:18px}
+  .ab-cards strong{font-size:28px}
+  .ab-cards b{font-size:15px;margin:6px 0 4px}
+  .ab-cards span{font-size:13px}
+  .ab-more{display:none}
+
+  /* 운임 경쟁력: 모두 가운데 정렬 — 아이콘 위, 제목·설명 아래 */
+  .vsec{min-height:0;padding:56px 0}
+  .vsec .eyebrow{font-size:13px}
+  .vs-hd{text-align:center}
+  .vs-hd .h2{font-size:28px;margin-top:6px}
+  .vs-list{grid-template-columns:1fr;gap:36px;margin:36px 0 0}
+  .vs-list>li{display:flex;flex-direction:column;align-items:center;text-align:center;padding-right:0}
+  .vsec.in .vs-list>li{opacity:1}
+  .vs-list .vi{width:72px;height:72px}
+  .vs-list .tt{margin-top:14px;font-size:19px}
+  .vs-list .st{margin-top:6px;font-size:14px}
+  .vs-list .st br{display:none}
+  .vs-link{display:none}
+
+  /* FA 장비: 한 줄에 한 장 */
+  .svc{min-height:0;padding:56px 0}
+  .svc-hd{margin-bottom:24px}
+  .svc-hd .h2{font-size:28px}
+  .svc{height:auto;min-height:0;overflow:visible}
+  .fa-dots{display:none}
+  .fa-stack{max-height:none;display:flex;flex-direction:column;gap:24px}
+  .fa-card,.fa-card.past{position:relative;inset:auto;transform:none;grid-template-columns:1fr;gap:0;padding:34px 24px 32px;min-height:300px;border-radius:18px}
+  .fa-card.past::after{opacity:0}
+  .fa-l,.fa-r,.fa-feat{opacity:1;transform:none}
+  .fa-r{padding-top:22px}
+  .fa-r p{line-height:1.75}
+  .fa-more{margin-top:24px!important}
+  .fa-feat{grid-template-columns:1fr;gap:16px;padding-top:24px;margin-top:28px}
+  .fa-feat b{font-size:15px}.fa-feat span{margin-top:4px;font-size:13px}
+  .fa-no{font-size:13px}.fa-no i{font-size:11px}
+  .fa-l h3{font-size:22px;margin-top:10px}
+  .fa-l ul{flex-direction:row;gap:6px 16px;margin-top:12px}.fa-l li{font-size:14px}
+  .fa-r p{font-size:15px;font-weight:300}.fa-r p br{display:none}
+  .fa-more{height:38px;padding:0 18px;margin-top:20px;font-size:13px}
+
+  /* 푸터 */
+  .ft{padding:36px 0}
+  .ft .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo family" "links links" "info info" "copy copy";gap:0 12px;width:calc(100% - 40px)}
+  .ft .flogo{height:30px;margin:0}
+  .family{font-size:12px;padding:7px 12px;gap:8px}
+  .family svg{width:15px;height:15px}
+  .ft .links{gap:6px 16px;font-size:13px;margin:22px 0 12px}
+  .info{font-size:12px;line-height:1.8}
+  .info .sep{margin:0 8px}
+  .ft .copy{justify-self:start;margin-top:10px;font-size:11px;white-space:normal}
+}
+</style>
+<script>
+/* 모바일: 히어로 무대 축소 비율 (로고 전체가 화면 폭에 들어오게) */
+{
+  const set=()=>document.documentElement.style.setProperty('--k',Math.min(1,innerWidth/1640).toFixed(4));
+  addEventListener('resize',set);set();
+}
+</script>
+<style>
+/* 모바일 여백 통일: 섹션 위아래 56 / 좌우 20 / 소제목→제목 6 / 제목→내용 24 / 블록 사이 24 */
+@media (max-width:768px){
+  .hero-copy{padding-left:20px!important;padding-right:20px!important}
+  .about,.svc,.vsec{padding:56px 0!important}
+  .ft{padding:40px 0!important}
+  .wrap,.ft .wrap{width:calc(100% - 40px)!important}
+  .hd .wrap{width:100%!important;padding:0 11px 0 20px!important}  /* 로고 왼쪽 20 · 햄버거 선 오른쪽 20 → 푸터와 같은 선 */
+  .mnav-top{padding:0 11px 0 20px}
+}
+</style>
+<!-- ========== 풀페이지 스크롤 (마우스 휠 1번 = 1섹션) ========== -->
+<style>
+.dots{display:none!important;position:fixed;right:36px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.dots button{width:12px;height:12px;border-radius:999px;border:2px solid var(--navy);background:transparent;padding:0;cursor:pointer;transition:height .3s,background .3s}
+.dots button.on{height:34px;background:var(--navy)}
+.dots.light button{border-color:#fff}.dots.light button.on{background:#fff}
+</style>
+<nav class="dots" aria-label="섹션 이동"></nav>
+<script>
+{
+  const secs=[...document.querySelectorAll('.fp')];
+  const dots=document.querySelector('.dots');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  secs.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.title=s.dataset.name;b.setAttribute('aria-label',s.dataset.name);b.onclick=()=>go(i);dots.appendChild(b)});
+  const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+  const topOf=i=>Math.min(secs[i].offsetTop,maxY());
+  const cur=()=>{let c=0;secs.forEach((s,i)=>{if(topOf(i)<=scrollY+5)c=i});return c};
+  /* 섹션 이동은 브라우저 기본 부드러운 스크롤 대신 직접 움직임(0.7초) → 사파리·크롬 모두 같은 속도로, 정확히 섹션 맨 위에 멈춤 */
+  let lock=false,at=0,raf=0;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function go(i){
+    i=Math.max(0,Math.min(secs.length-1,i));
+    if(secs[i]._enter)secs[i]._enter(i<cur()?'below':'above');   /* 아래 섹션에서 올라오면 마지막 카드부터 */
+    at=i;
+    const from=scrollY,to=topOf(i),dur=reduce?0:650,t0=performance.now();
+    cancelAnimationFrame(raf);lock=true;
+    const tick=now=>{
+      const p=dur?Math.min(1,(now-t0)/dur):1;
+      scrollTo(0,Math.round(from+(to-from)*ease(p)));
+      if(p<1)raf=requestAnimationFrame(tick);else{scrollTo(0,to);lock=false;quietUntil=performance.now()+250;needQuiet=true}
+    };
+    raf=requestAnimationFrame(tick);
+  }
+  /* 화면보다 긴 섹션(아주 낮은 화면)일 때만 섹션 안에서 먼저 스크롤 */
+  const inside=dir=>{const i=cur(),s=secs[i],y=scrollY;
+    return dir>0?(s.offsetTop+s.offsetHeight>y+innerHeight+5&&i<secs.length-1&&topOf(i+1)>y+innerHeight):(y>topOf(i)+5&&s.offsetHeight>innerHeight+5)};
+  let subT=0;
+  function step(dir,e){
+    if(inside(dir))return;
+    e&&e.preventDefault();
+    const i=cur();
+    /* 섹션 안에 단계가 있으면(경영이념 카드) 그걸 먼저 넘김 — 넘기는 0.75초 동안은 다음 휠 무시 */
+    if(secs[i]._step&&secs[i]._step(dir)){lock=true;clearTimeout(subT);subT=setTimeout(()=>{lock=false;quietUntil=performance.now()+250;needQuiet=true},750);return}
+    if(dir>0&&i<secs.length-1)go(i+1);else if(dir<0&&i>0)go(i-1);
+  }
+  const mobile=()=>matchMedia('(max-width:768px)').matches;
+  /* 맥북 트랙패드 (뚜쥬르와 같은 방식): 한 번 쓸면 작은 휠 신호가 1~2초 동안 줄어들며 계속 들어옴(관성).
+     - 기본 스크롤은 항상 막음
+     - 넘어가는 중 + 끝난 뒤 0.25초는 무시
+     - 그 뒤엔 '새 손짓'만 받음: 신호가 0.22초 이상 끊겼다가 오거나, 줄어들던 신호가 다시 커지면(=새로 쓸었음) 바로 넘김 */
+  let last=0,lastAbs=0,quietUntil=0,needQuiet=false;
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||mobile())return;
+    if(!lock&&!needQuiet&&inside(Math.sign(e.deltaY)))return;   // 긴 섹션 안에서는 일반 스크롤
+    e.preventDefault();
+    const now=performance.now(),gap=now-last,ab=Math.abs(e.deltaY);last=now;
+    if(lock||now<quietUntil){lastAbs=ab;return}
+    if(needQuiet){const fresh=gap>220||ab>lastAbs+5;lastAbs=ab;if(!fresh)return;needQuiet=false}
+    lastAbs=ab;if(ab<1)return;
+    step(Math.sign(e.deltaY));
+  },{passive:false});
+  /* 창 크기가 바뀌면(전체화면 전환·창 조절) 지금 섹션 맨 위로 다시 맞춤 */
+  let rz;addEventListener('resize',()=>{if(mobile())return;clearTimeout(rz);rz=setTimeout(()=>{if(!lock)scrollTo(0,topOf(at))},120)});
+  addEventListener('scroll',()=>{if(!lock)at=cur()},{passive:true});
+  addEventListener('keydown',e=>{
+    if(/input|textarea|select/i.test(e.target.tagName)||mobile())return;
+    const k=e.key;
+    if(lock&&/Arrow|Page| /.test(k)){e.preventDefault();return}
+    if(k==='ArrowDown'||k==='PageDown'||k===' ')step(1,e);
+    else if(k==='ArrowUp'||k==='PageUp')step(-1,e);
+  });
+  const hd=document.getElementById('hd');
+  const paint=()=>{hd.classList.toggle('scrolled',scrollY>40);const c=cur();[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===c));dots.classList.toggle('light',secs[c].classList.contains('ft'))};
+  addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+  // 메뉴 링크도 같은 방식으로 이동
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const i=secs.findIndex(s=>s.id===id);if(i>=0)a.addEventListener('click',e=>{e.preventDefault();go(i)})});
+}
+</script>
+<script>
+/* 위치는 편집기 값 그대로. 화면이 아주 낮아 제목과 'unban.'이 겹칠 때만 로고를 아래(트럭 뒤)로 내림 */
+{
+  const hero=document.querySelector('.hero'),h1=hero.querySelector('.hero-copy h1'),logo=hero.querySelector('.logo-unban');
+  const VIS=960,LOGO_Y=303,B_TOP=64,NEED_W=1680; /* VIS: 화면 맨 아래에 오는 무대 높이(1080-120) */
+  function fit(){
+    if(matchMedia('(max-width:768px)').matches){logo.style.top='303px';return}
+    /* 로고 전체(+양옆 여백)가 들어오도록 축소 비율 계산. 1을 넘지 않음 = 업스케일 없음 */
+    const s=Math.min(1,innerWidth/NEED_W);
+    document.documentElement.style.setProperty('--s',s.toFixed(4));
+    const H=hero.clientHeight,r=h1.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+    /* 'unban.' 글자 윗선이 제목 아래 16px보다 위로 올라오면 로고만 트럭 뒤로 내림 */
+    const need=VIS-(H-(r.bottom-hr.top)-16)/s-B_TOP;
+    logo.style.top=Math.round(Math.max(LOGO_Y,need))+'px';
+  }
+  addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);fit();
+}
+</script>
+<script>
+/* 햄버거 메뉴: GNB 항목·서브메뉴를 그대로 가져와 아코디언으로 */
+{
+  const hamb=document.getElementById('hamb'),nav=document.getElementById('mnav'),acc=document.getElementById('macc');
+  document.querySelectorAll('.gnb>ul>li').forEach(li=>{
+    const d1=li.querySelector('.d1'),subs=[...li.querySelectorAll('.sub a')];
+    const item=document.createElement('li');
+    const btn=document.createElement('button');btn.type='button';btn.className='m1';btn.textContent=d1.textContent;
+    btn.insertAdjacentHTML('beforeend','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
+    const ul=document.createElement('ul');ul.className='m2';
+    subs.forEach(a=>{const l=document.createElement('li'),x=document.createElement('a');x.href=a.getAttribute('href');x.textContent=a.textContent;l.appendChild(x);ul.appendChild(l)});
+    btn.onclick=()=>{const on=!item.classList.contains('on');acc.querySelectorAll('li.on').forEach(o=>o.classList.remove('on'));item.classList.toggle('on',on)};
+    item.append(btn,ul);acc.appendChild(item);
+  });
+  const open=v=>{nav.classList.toggle('open',v);nav.setAttribute('aria-hidden',!v);hamb.setAttribute('aria-expanded',v);document.body.classList.toggle('lock',v)};
+  hamb.onclick=()=>open(true);document.getElementById('mclose').onclick=()=>open(false);
+  acc.addEventListener('click',e=>{if(e.target.closest('.m2 a'))open(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+}
+</script>
+<!-- ========== 위로가기 버튼 (PC·모바일 공통) ========== -->
+<style>
+.totop{position:fixed;right:32px;bottom:32px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 8px 20px rgba(6,25,64,.25);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--blue)}
+.totop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.totop svg{animation:upNudge 1.4s ease-in-out infinite}
+.totop:hover svg{animation-duration:.7s}
+.totop.fly{animation:upSmoke 1.1s cubic-bezier(.25,.6,.3,1) forwards;pointer-events:none}
+.totop.fly svg{animation:none}
+@keyframes upSmoke{0%{transform:none;opacity:1;filter:blur(0)}
+  35%{transform:translateY(-40px) scale(1.12);opacity:.75;filter:blur(2px)}
+  100%{transform:translateY(-150px) scale(1.7);opacity:0;filter:blur(14px)}}
+/* 같이 피어오르는 연기 덩어리 2개 */
+.totop::before,.totop::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(62,157,243,.55);opacity:0;pointer-events:none}
+.totop.fly::before{animation:puff 1.1s ease-out forwards}
+.totop.fly::after{animation:puff2 1.1s ease-out .12s forwards;background:rgba(8,42,129,.45)}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0) scale(.6);filter:blur(2px)}100%{opacity:0;transform:translate(-18px,-110px) scale(2.2);filter:blur(16px)}}
+@keyframes puff2{0%{opacity:.7;transform:translate(0,0) scale(.6);filter:blur(2px)}100%{opacity:0;transform:translate(20px,-90px) scale(2);filter:blur(16px)}}
+@keyframes upNudge{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.totop svg{animation:none}}
+.totop b{font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1}
+@media (max-width:768px){.totop{right:16px;bottom:20px;width:46px;height:46px}.totop svg{width:16px;height:16px}.totop b{font-size:9px}}
+</style>
+<button class="totop" id="totop" type="button" aria-label="맨 위로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg><b>TOP</b></button>
+<script>
+{
+  const t=document.getElementById('totop');
+  const upd=()=>t.classList.toggle('show',scrollY>300);
+  addEventListener('scroll',upd,{passive:true});upd();
+  t.onclick=()=>{t.classList.add('fly');setTimeout(()=>{t.classList.remove('fly');upd()},1200);const d=document.querySelector('.dots button');if(d&&!matchMedia('(max-width:768px)').matches)d.click();else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+}
+</script>
+</body>
+</html>
