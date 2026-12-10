@@ -66,6 +66,17 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .sub a:hover,.sub a:focus{color:#fff;font-weight:600}
 .util{display:flex;align-items:center;gap:22px}
 .lang{display:flex;align-items:center;gap:4px;height:34px;line-height:1;font-size:16px;font-weight:500;color:var(--navy);background:none;border:0;cursor:pointer;font-family:inherit}
+/* 언어 선택 (KR / EN) */
+.lang-box{position:relative}
+.lang-menu{position:absolute;top:calc(100% + 8px);left:50%;min-width:76px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:12px;box-shadow:0 10px 28px rgba(6,25,64,.18);
+  opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:opacity .2s,transform .2s,visibility .2s;z-index:5}
+.lang-box.open .lang-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.lang-menu button{display:block;width:100%;padding:8px 12px;border:0;border-radius:8px;background:none;font-family:inherit;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer;text-align:center}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:#e9f2fd}
+.lang-menu button.on{color:var(--blue)}
+.mlang{display:flex;align-items:center;gap:2px;color:#c3cbdb}
+.mlang button{border:0;background:none;padding:4px 6px;font-family:inherit;font-size:15px;font-weight:600;color:#9aa6bf;cursor:pointer}
+.mlang button.on{color:var(--navy)}
 .admin{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-size:15px;font-weight:600;line-height:1;transition:background .2s,color .2s}
 .admin:hover,.admin:focus{background:#fff;color:var(--navy)}
 /* 좁은 PC 화면(769~1279px): 메뉴 칸 폭·글씨를 화면에 맞춰 줄여 로고·KR·ADMIN과 겹치지 않게 (로고 크기는 그대로 44px) */
@@ -82,14 +93,16 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 <header class="hd" id="hd">
   <div class="wrap">
     <a href="#" class="logo"><img src="img/logo.png" alt="CJ대한통운" width="138" height="56"></a>
+    <!-- 메뉴 = 페이지 섹션 순서 그대로(2026-12-10 다시 잡음). 서브메뉴는 data-step으로 그 섹션의 해당 장면까지 바로 이동 -->
     <nav class="gnb"><ul>
-        <li><a href="#about" class="d1">회사소개</a><ul class="sub"><li><a href="#about">더 운반 소개</a></li><li><a href="#about">경영이념</a></li><li><a href="#about">연혁</a></li><li><a href="#about">오시는 길</a></li></ul></li>
-        <li><a href="#value" class="d1">사업영역</a><ul class="sub"><li><a href="#value">화물 운송</a></li><li><a href="#value">AI 스마트 배차</a></li><li><a href="#value">운임 관리</a></li></ul></li>
-        <li><a href="#service" class="d1">사업소개</a><ul class="sub"><li><a href="#service">FA 장비</a></li><li><a href="#service">컨베이어 시스템</a></li><li><a href="#service">자동화 시스템</a></li><li><a href="#service">상하차 시스템</a></li></ul></li>
-        <li><a href="#" class="d1">공지사항</a><ul class="sub"><li><a href="#">공지</a></li><li><a href="#">안내</a></li><li><a href="#">소식</a></li></ul></li>
+        <li><a href="#about" class="d1">회사소개</a><ul class="sub"><li><a href="#about" data-step="0">경영이념</a></li><li><a href="#about" data-step="1">차주 네트워크</a></li><li><a href="#about" data-step="2">AI 자동배차</a></li><li><a href="#about" data-step="3">화주 파트너</a></li></ul></li>
+        <li><a href="#value" class="d1">운임 경쟁력</a><ul class="sub"><li><a href="#value" data-step="0">비용 확실성</a></li><li><a href="#value" data-step="1">운송 안전성</a></li><li><a href="#value" data-step="2">기술 기반 운영</a></li></ul></li>
+        <li><a href="#service" class="d1">FA 장비</a><ul class="sub"><li><a href="#service" data-step="1">컨베이어 시스템</a></li><li><a href="#service" data-step="2">자동화 시스템</a></li><li><a href="#service" data-step="3">상하차 시스템</a></li></ul></li>
+        <li><a href="#contact" class="d1">고객지원</a><ul class="sub"><li><a href="#contact">고객센터</a></li><li><a href="#contact">챗봇 상담</a></li><li><a href="#contact">공지사항</a></li></ul></li>
       </ul></nav>
     <div class="util">
-      <button class="lang">KR <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></button>
+      <div class="lang-box"><button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span class="lang-cur">KR</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></button>
+        <ul class="lang-menu"><li><button type="button" data-lang="ko">KR</button></li><li><button type="button" data-lang="en">EN</button></li></ul></div>
       <a href="#" class="admin">ADMIN</a>
       <button class="hamb" id="hamb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
@@ -99,7 +112,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="mnav-top"><img src="img/logo.png" alt="CJ대한통운" height="34"><button class="mclose" id="mclose" type="button" aria-label="메뉴 닫기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <ul class="macc" id="macc"></ul>
-  <div class="mnav-foot"><a href="#" class="admin">ADMIN</a><span>KR</span></div>
+  <div class="mnav-foot"><a href="#" class="admin">ADMIN</a><div class="mlang"><button type="button" data-lang="ko">KR</button><span>|</span><button type="button" data-lang="en">EN</button></div></div>
 </div>
 
 <!-- ========== HERO : 트럭이 오른쪽에서 들어와 멈추는 인트로 ========== -->
@@ -237,6 +250,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
       vids.forEach((v,j)=>v.classList.toggle('on',j===vi));stats.forEach((s,j)=>{const on=j===i-1;if(on&&!s.classList.contains('on'))count(s);s.classList.toggle('on',on)});play()};
     sec._step=dir=>{if(matchMedia('(max-width:768px)').matches)return false;const k=i+dir;if(k<0||k>N)return false;set(k);return true};
     sec._enter=from=>set(from==='below'?N:0);
+    sec._goto=k=>set(k);   /* 메뉴에서 바로 이 장면으로 */
     /* 영상은 섹션 가까이 왔을 때만 불러오고, 화면에서 벗어나면 멈춤 */
     if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vids.forEach(v=>v.preload='auto');play()}),{rootMargin:'50% 0px'}).observe(sec);
     else{seen=true;play()}})();
@@ -334,7 +348,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
       items.forEach(e=>io.observe(e));
     }else sec.classList.add('in');
     sec._step=dir=>{if(mob())return false;const k=i+dir;if(k<0||k>=items.length)return false;set(k);return true};
-    sec._enter=from=>{sec.classList.add('in');set(from==='below'?items.length-1:0)};})();
+    sec._enter=from=>{sec.classList.add('in');set(from==='below'?items.length-1:0)};
+    sec._goto=k=>{sec.classList.add('in');set(k)};})();
   </script>
 </section>
 
@@ -388,19 +403,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .fv-no{display:block;font-size:clamp(84px,9vw,148px);font-weight:800;line-height:1;letter-spacing:-.03em;color:#6fb8ff}
 .fv-txt b{display:block;margin-top:18px;font-size:clamp(28px,2.4vw,40px);font-weight:700}
 .fv-d{display:block;margin-top:10px;font-size:20px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.85)}
-.fv-bar{position:absolute;left:0;right:0;bottom:7vh;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
-.fv.full .fv-bar{opacity:1;transition:opacity .8s .5s}
-.fv-bar .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0}
-.fv-bar li{color:rgba(255,255,255,.5);font-size:16px;font-weight:600;transition:color .4s}
-.fv-bar li i{display:block;height:2px;margin-bottom:12px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
-.fv-bar li i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.65,0,.35,1)}
-.fv-bar li.on,.fv-bar li.done{color:#fff}
-.fv-bar li.done i::after{transform:none}
-.fv-bar li i.rs::after{transform:scaleX(0)!important;transition:none!important}   /* 게이지 처음부터 다시 */
-.fv-bar li.on i::after{transform:none;transition:transform var(--fvd,6s) linear}   /* 게이지: 지금 영상 막대가 6초 동안 차오르고, 다 차면 다음 영상으로 (2026-12-10 사용자 요청) */
 /* 마지막 단계(4): 03 다음 휠 → 처음처럼 카드 3장으로 다시 나옴(영상이 가운데 카드로 줄어들고 양옆 카드가 돌아옴) → 다음 휠에 푸터 */
 .fv-mob{display:none}
-@media (prefers-reduced-motion:reduce){.fv-st,.fv-p,.fv-p video,.fv-side,.fv-head,.fv-txt li,.fv-bar{transition:none}}
+@media (prefers-reduced-motion:reduce){.fv-st,.fv-p,.fv-p video,.fv-side,.fv-head,.fv-txt li{transition:none}}
 </style>
 <section class="fv fp" id="service" data-name="FA 장비">
   <div class="fv-head"><div class="wrap">
@@ -411,15 +416,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   <div class="fv-st"><div class="fv-p"><video src="video/fv_1.mp4?v=2" poster="video/fv_1.jpg" muted loop playsinline preload="none" aria-label="허브를 위에서 본 영상"></video></div><div class="fv-p"><video src="video/fv_2.mp4" poster="video/fv_2.jpg" muted loop playsinline preload="none" aria-label="운송 네트워크 지도와 교차로 트럭 영상"></video></div><div class="fv-p"><video src="video/fv_3.mp4" poster="video/fv_3.jpg" muted loop playsinline preload="none" aria-label="야간 물류 터미널 영상"></video></div><img class="fv-cimg" src="img/lp_fa_auto.jpg" alt="" width="1536" height="864"><div class="fv-lab"><em>Automation</em><b>자동화 시스템</b></div></div>
   <div class="fv-side r" aria-hidden="true"><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" style="object-position:66% 50%"><div class="fv-lab"><em>Loading</em><b>상하차 시스템</b></div></div>
   <div class="fv-txt"><ul class="wrap"><li><span class="fv-no">01</span><b>컨베이어 시스템</b><span class="fv-d">끊김 없는 흐름으로 분류·이송 시간을 줄입니다.</span></li><li><span class="fv-no">02</span><b>자동화 시스템</b><span class="fv-d">데이터로 움직이는 운송 네트워크를 자동화합니다.</span></li><li><span class="fv-no">03</span><b>상하차 시스템</b><span class="fv-d">빠르고 안전한 상하차를 돕습니다.</span></li></ul></div>
-  <div class="fv-bar" aria-hidden="true"><ul class="wrap"><li><i></i><span>컨베이어 시스템</span></li><li><i></i><span>자동화 시스템</span></li><li><i></i><span>상하차 시스템</span></li></ul></div>
   <ul class="fv-mob"><li><img src="img/lp_fa_conv.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Conveyor</em><b>컨베이어 시스템</b></div></li><li><img src="img/lp_fa_auto.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Automation</em><b>자동화 시스템</b></div></li><li><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Loading</em><b>상하차 시스템</b></div></li></ul>
   <script>
   /* 단계 0 = 제목 + 카드 3장 / 1~3 = 가운데가 화면 전체 + 장비 영상 하나씩 / 4 = 다시 카드 3장으로 나옴(다음 휠은 푸터). 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 */
   (()=>{const sec=document.currentScript.parentElement,st=sec.querySelector('.fv-st'),ps=[...sec.querySelectorAll('.fv-p')],vids=ps.map(p=>p.querySelector('video')),
-      L=sec.querySelector('.fv-side.l'),R=sec.querySelector('.fv-side.r'),txt=[...sec.querySelectorAll('.fv-txt li')],bars=[...sec.querySelectorAll('.fv-bar li')],
-      head=sec.querySelector('.fv-head .wrap'),N=ps.length,mob=()=>matchMedia('(max-width:768px)').matches,
-      reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=6000;let i=0,seen=false,tmr=0;
-    sec.querySelector('.fv-bar').style.setProperty('--fvd',DUR/1000+'s');
+      L=sec.querySelector('.fv-side.l'),R=sec.querySelector('.fv-side.r'),txt=[...sec.querySelectorAll('.fv-txt li')],
+      head=sec.querySelector('.fv-head .wrap'),N=ps.length,mob=()=>matchMedia('(max-width:768px)').matches;let i=0,seen=false;
     /* 카드 자리: 제목줄(.wrap) 폭을 3칸으로(사이 24px), 윗선은 제목 아래 40px, 아랫선은 화면 아래 7vh */
     const layout=()=>{if(mob())return;const r=sec.getBoundingClientRect(),w=head.getBoundingClientRect(),g=24,cw=(w.width-2*g)/3,
         top=Math.max(w.bottom-r.top+40,innerHeight*.36),h=r.height*.93-top,x0=w.left-r.left;
@@ -429,16 +431,14 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const play=()=>vids.forEach((v,j)=>{const on=seen&&(mob()?j===0:i>0&&i<=N&&j===cur());if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
     const set=k=>{const was=i;i=Math.max(0,Math.min(N+1,k));if(i!==was&&i>0&&i<=N)vids[i-1].currentTime=0;sec.classList.toggle('full',i>0&&i<=N);const c=Math.max(0,cur());
       ps.forEach((p,j)=>{p.classList.toggle('cur',j===c);p.classList.toggle('past',j<c);p.classList.toggle('next',j>c)});
-      [txt,bars].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===i-1)));bars.forEach((e,j)=>e.classList.toggle('done',j<i-1));
-      if(i>0&&i<=N){const g=bars[i-1].querySelector('i');g.classList.add('rs');void g.offsetWidth;g.classList.remove('rs')}play();auto()};
-    /* 자동 넘김: 영상 화면(1~3단계)이 보이는 동안 6초마다 다음 영상, 03 다음은 다시 01 (휠로 움직이면 시간 처음부터) */
-    const auto=()=>{clearTimeout(tmr);if(reduce||mob()||!seen||i<1||i>N)return;tmr=setTimeout(()=>{if(seen&&i>=1&&i<=N)set(i<N?i+1:1)},DUR)};
+      txt.forEach((e,j)=>e.classList.toggle('on',j===i-1));play()};
     /* 카드를 눌러도 이동: 왼쪽=01 · 가운데=01부터 · 오른쪽=03 */
     [[L,1],[st,1],[R,3]].forEach(([c,k])=>c.addEventListener('click',()=>{if(i===0&&!mob())set(k)}));
     sec._step=dir=>{if(mob())return false;const k=i+dir;if(k<0||k>N+1)return false;set(k);return true};
     sec._enter=from=>set(from==='below'?N+1:0);
+    sec._goto=k=>set(k);
     set(0);layout();addEventListener('resize',layout);if(document.fonts)document.fonts.ready.then(layout);
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vids.forEach(v=>v.preload='auto');play();auto()}),{rootMargin:'50% 0px'}).observe(sec);
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)vids.forEach(v=>v.preload='auto');play()}),{rootMargin:'50% 0px'}).observe(sec);
     else{seen=true;play()}})();
   </script>
 </section>
@@ -476,10 +476,11 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   (()=>{const sec=document.currentScript.parentElement,p=sec.querySelector('.sk-copy p'),v=sec.querySelector('.sk-vid video'),
       mob=()=>matchMedia('(max-width:768px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     /* 문구: 단어마다 흐림 → 또렷하게 (' / ' = 줄바꿈) */
-    const words=p.textContent.trim().split(/\s+/);p.textContent='';const ws=[];
+    let ws=[];const build=txt=>{const words=txt.trim().split(/\s+/);p.textContent='';ws=[];
     words.forEach((t,j)=>{if(t==='/'){p.appendChild(document.createElement('br'));return}
       const w=document.createElement('span');w.className='w';w.textContent=t;w.setAttribute('aria-hidden','true');p.appendChild(w);ws.push(w);
-      if(j<words.length-1&&words[j+1]!=='/')p.appendChild(document.createTextNode(' '))});
+      if(j<words.length-1&&words[j+1]!=='/')p.appendChild(document.createTextNode(' '))})};
+    build(p.textContent);
     let tm=[];const reveal=instant=>{tm.forEach(clearTimeout);tm=[];
       ws.forEach((w,j)=>{if(instant||reduce)w.classList.add('on');else{w.classList.remove('on');tm.push(setTimeout(()=>w.classList.add('on'),250+j*140))}})};
     /* 단계 */
@@ -488,6 +489,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const set=k=>{i=k;sec.classList.add('s1')};
     sec._step=()=>false;
     sec._enter=f=>{i=1;sec.classList.add('s1');reveal(f==='below')};
+    sec._text=(t,label)=>{build(t);p.setAttribute('aria-label',label);reveal(true)};   /* KR/EN 전환용 */
     /* 영상: 무한 반복(한 번만 재생해 봤다가 사용자 요청으로 다시 반복). 가까이 오면 불러오고, 보이면 재생 / 벗어나면 멈춤 (동작 줄이기면 첫 장면 사진만) */
     if('IntersectionObserver' in window){
       let vis=false;const load=()=>{if(!v.src&&!reduce){v.src=v.dataset.src;v.load()}},play=()=>{if(vis&&v.src){const q=v.play();if(q)q.catch(()=>{})}};
@@ -523,7 +525,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .info a:hover{color:var(--blue)}
 .ft .copy{grid-area:copy;align-self:end;justify-self:end;font-size:13px;color:rgba(255,255,255,.45);white-space:nowrap}
 </style>
-<footer class="ft fp" data-name="회사 정보">
+<footer class="ft fp" id="contact" data-name="회사 정보">
   <div class="wrap">
     <div class="links"><a href="#">개인정보처리방침</a><a href="#">법적고지</a><a href="#">약관및운영방침</a><a href="#">사이트맵</a></div>
     <a href="#" class="family">그룹계열사 바로가기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
@@ -555,7 +557,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 @media (max-width:768px){
   .hamb{display:flex}
   .gnb{display:none!important}
-  .util .lang{display:none}
+  .util .lang{font-size:14px;height:30px}   /* 모바일 헤더에도 KR/EN (2026-12-10) */
   .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s}
   .mnav.open{transform:none;visibility:visible}
   .mnav-top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
@@ -596,6 +598,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   .hero{height:auto;min-height:0;display:flex;flex-direction:column}
   .hero-copy{order:1;position:relative;z-index:3;padding:112px 16px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
   .hero-copy h1{position:static;transform:none;font-size:clamp(22px,6.4vw,40px)!important;white-space:normal}
+  html[lang=en] .hero-copy h1{font-size:clamp(19px,5.5vw,36px)!important}   /* 영어는 글자가 길어서 조금 작게 → 첫 줄이 안 쪼개짐 */
   .hero-btn{position:static;transform:none;height:34px;font-size:13px;padding:0 4px 0 14px;gap:10px}
   .hero-btn .arr{width:26px;height:26px}.hero-btn svg{width:14px;height:14px}
   .hero-btn:hover{transform:translateY(-2px)}
@@ -653,7 +656,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   .fv-p video{transform:none!important}
   .fv-st .fv-lab{left:0;right:0;top:50%}
   .fv-st .fv-lab em{font-size:22px}
-  .fv-side,.fv-txt,.fv-bar{display:none}
+  .fv-side,.fv-txt{display:none}
   /* 모바일 FA: 영상 카드 없앰, 사진 3장 가운데에 영문 크게 + 한글 작게 (2026-12-10 사용자 요청) */
   .fv-st{display:none}
   .fv-mob{display:flex;flex-direction:column;gap:16px;list-style:none;width:calc(100% - 40px);margin:24px auto 0;padding:0}
@@ -672,7 +675,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 
   /* 푸터 */
   .ft{padding:36px 0}
-  .ft-mark{width:calc(100% - 40px);margin-top:28px;aspect-ratio:auto;padding-bottom:84px}   /* 모바일: 로고 전체가 보이게(아래 안 자름) + TOP 버튼과 안 겹치게 아래 여백 */
+  .ft-mark{width:calc(100% - 40px);margin-top:28px;aspect-ratio:auto;padding-bottom:20px}   /* 모바일: 로고 전체가 보이게(아래 안 자름), 아래 여백은 20px만(사용자 요청 — 너무 넓었음) */
   .ft .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo family" "links links" "info info" "copy copy";gap:0 12px;width:calc(100% - 40px)}
   .ft .flogo{height:30px;margin:0}
   .family{font-size:12px;padding:7px 12px;gap:8px}
@@ -695,7 +698,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 @media (max-width:768px){
   .hero-copy{padding-left:20px!important;padding-right:20px!important}
   .about,.fv,.vsec{padding:56px 0!important}
-  .ft{padding:40px 0!important}
+  .ft{padding:40px 0 0!important}
   .wrap,.ft .wrap{width:calc(100% - 40px)!important}
   .hd .wrap{width:100%!important;padding:0 11px 0 20px!important}  /* 로고 왼쪽 20 · 햄버거 선 오른쪽 20 → 푸터와 같은 선 */
   .mnav-top{padding:0 11px 0 20px}
@@ -721,9 +724,10 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   /* 섹션 이동은 브라우저 기본 부드러운 스크롤 대신 직접 움직임(0.7초) → 사파리·크롬 모두 같은 속도로, 정확히 섹션 맨 위에 멈춤 */
   let lock=false,at=0,raf=0;
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  function go(i){
+  function go(i,k){
     i=Math.max(0,Math.min(secs.length-1,i));
-    if(secs[i]._enter)secs[i]._enter(i<cur()?'below':'above');   /* 아래 섹션에서 올라오면 마지막 카드부터 */
+    if(secs[i]._enter)secs[i]._enter(i<cur()?'below':'above');
+    if(k!=null&&secs[i]._goto)secs[i]._goto(k);   /* 메뉴 서브 항목: 그 장면까지 바로 */   /* 아래 섹션에서 올라오면 마지막 카드부터 */
     at=i;
     const from=scrollY,to=topOf(i),dur=reduce?0:650,t0=performance.now();
     cancelAnimationFrame(raf);lock=true;
@@ -776,7 +780,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   const paint=()=>{hd.classList.toggle('scrolled',scrollY>40);const c=cur();[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===c));dots.classList.toggle('light',secs[c].classList.contains('ft'))};
   addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
   // 메뉴 링크도 같은 방식으로 이동
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const i=secs.findIndex(s=>s.id===id);if(i>=0)a.addEventListener('click',e=>{e.preventDefault();go(i)})});
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const i=secs.findIndex(s=>s.id===id);
+    if(i>=0)a.addEventListener('click',e=>{e.preventDefault();a.blur();const k=a.dataset.step;go(i,k==null?null:+k)})});
 }
 </script>
 <script>
@@ -819,12 +824,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 </script>
 <!-- ========== 위로가기 버튼 (PC·모바일 공통) ========== -->
 <style>
-.totop{position:fixed;right:32px;bottom:32px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--navy);color:#fff;
+.totop{position:fixed;right:32px;bottom:32px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 8px 20px rgba(6,25,64,.25);
   opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .2s}
 .totop.show{opacity:1;visibility:visible;transform:none}
-.totop:hover{background:var(--blue)}
-.totop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.totop:hover{background:#2b86dc}   /* 기본 = 예전 호버 색(파랑, 2026-12-10 사용자 요청), 호버는 조금 진하게 */
+.totop:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .totop svg{animation:upNudge 1.4s ease-in-out infinite}
 .totop:hover svg{animation-duration:.7s}
 .totop.fly{animation:upSmoke 1.1s cubic-bezier(.25,.6,.3,1) forwards;pointer-events:none}
@@ -850,6 +855,85 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   const upd=()=>t.classList.toggle('show',scrollY>300);
   addEventListener('scroll',upd,{passive:true});upd();
   t.onclick=()=>{t.classList.add('fly');setTimeout(()=>{t.classList.remove('fly');upd()},1200);const d=document.querySelector('.dots button');if(d&&!matchMedia('(max-width:768px)').matches)d.click();else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+}
+</script>
+<script>
+/* KR / EN 전환 (2026-12-10 사용자 요청, PC·모바일 공통)
+   - 페이지의 한글 글자를 아래 사전으로 바꿈(원문은 기억해 두었다가 KR 누르면 되돌림)
+   - 고른 언어는 브라우저에 저장(다음에 열어도 유지), 주소 뒤 ?lang=en 으로도 열 수 있음 */
+{
+  const EN={
+    '회사소개':'About Us','경영이념':'Philosophy','차주 네트워크':'Driver Network','AI 자동배차':'AI Dispatch','화주 파트너':'Shipper Partners',
+    '운임 경쟁력':'Our Value','비용 확실성':'Cost Certainty','운송 안전성':'Safe Transport','기술 기반 운영':'Tech-Driven Operations',
+    'FA 장비':'FA Equipment','컨베이어 시스템':'Conveyor System','자동화 시스템':'Automation System','상하차 시스템':'Loading System',
+    '고객지원':'Support','고객센터':'Customer Center','챗봇 상담':'Chatbot','공지사항':'Notices',
+    '사람과 기술, 데이터를 연결해':'Connecting people, tech & data,','운송의 내일을 여는':'opening the future of freight —','더 운반.':'THE\u00a0UNBAN.',
+    'AI혁신으로 지속가능한':'Sustainable growth,','성장을 이끕니다':'driven by AI innovation',
+    '더 합리적이고 효율적인':'to create smarter, more efficient','운송 가치를':'freight value','만듭니다.':'=.',
+    '누적 가입 차주':'Registered Drivers','전국 차주 네트워크로':'A nationwide driver network','언제 어디서나 빠르게 배차':'for fast dispatch, anytime',
+    '자동배차 성공률':'Auto-Dispatch Success','AI 자동배차로':'AI auto-dispatch','기다림 없이 바로 연결':'connects you with no waiting',
+    '누적 가입 화주사':'Registered Shippers','제조·유통·식품까지':'Manufacturing, retail and food —','다양한 화주가 함께합니다':'shippers of every kind work with us',
+    '영업용 화물차 참여':'Commercial Trucks','국내 영업용 화물차':'3 in 10 commercial trucks','10대 중 3대가 함께합니다':'in Korea run with us',
+    '운임 경쟁력을 만드는':'Three ways we make','세 가지 방식':'freight rates competitive',
+    '감이 아닌 데이터로':'Rates that reliably drop,','확실히 줄어드는 운임':'driven by data, not guesswork',
+    '어떤 비즈니스든,':'Any business,','어떤 화물이든':'any cargo',
+    '실제 데이터와 현장 경험으로':'Savings found through','찾아낸 절감 포인트':'real data and field experience',
+    '물류 현장의 시간을 줄이는':'Saving time on the logistics floor:','세 가지 자동화 설비':'three automated systems',
+    '끊김 없는 흐름으로 분류·이송 시간을 줄입니다.':'A seamless flow that cuts sorting and transfer time.',
+    '데이터로 움직이는 운송 네트워크를 자동화합니다.':'Automating a data-driven transport network.',
+    '빠르고 안전한 상하차를 돕습니다.':'Fast, safe loading and unloading.',
+    '개인정보처리방침':'Privacy Policy','법적고지':'Legal Notice','약관및운영방침':'Terms & Policies','사이트맵':'Sitemap','그룹계열사 바로가기':'CJ Group Affiliates',
+    'CJ대한통운(주)':'CJ Logistics Corporation','사업자등록번호 : 110-81-05034':'Business Reg. No. : 110-81-05034','대표자 : 신영수':'CEO : Shin Young-soo',
+    '주소 : 서울특별시 종로구 종로5길 7, Tower 8 (우)03157':'Address : Tower 8, 7 Jong-ro 5-gil, Jongno-gu, Seoul 03157',
+    '챗봇 상담 : 24시간':'Chatbot : 24 hours','(챗봇 상담 바로가기)':'(Open chatbot)',
+    '고객센터 : 1588-1255 [평일 09:00~18:00 / 토요일, 공휴일 09:00~13:00 / 일요일 09:00~13:00 (채팅 상담)]':'Customer Center : 1588-1255 [Weekdays 09:00~18:00 / Sat & Holidays 09:00~13:00 / Sun 09:00~13:00 (chat only)]',
+    /* 글자 아닌 속성(화면 읽기·점 내비 이름) */
+    'CJ대한통운':'CJ Logistics','메뉴 열기':'Open menu','메뉴 닫기':'Close menu','언어 선택':'Language','홈':'Home','마무리':'Closing','회사 정보':'Company Info','섹션 이동':'Sections','맨 위로':'Back to top',
+    'the unban 로고 앞을 달리는 더 운반 트럭':'THE UNBAN truck driving past the logo','고속도로를 달리는 화물 트럭 항공 영상':'Aerial video of freight trucks on a highway',
+    '배차 상담원이 일하는 모습':'Dispatch agents at work','더 운반 앱으로 운송을 관리하는 모습':'Managing freight with the THE UNBAN app','더 운반 트럭':'THE UNBAN truck',
+    '허브를 위에서 본 영상':'Aerial video of a logistics hub','운송 네트워크 지도와 교차로 트럭 영상':'Transport network map and trucks at an intersection','야간 물류 터미널 영상':'Logistics terminal at night'
+  };
+  /* 메뉴 안에서는 짧게 */
+  const MENU={'컨베이어 시스템':'Conveyor','자동화 시스템':'Automation','상하차 시스템':'Loading'};
+  /* 사진 카드의 작은 글씨(위에 영문 이름이 이미 크게 있으니 설명으로) */
+  const LAB={'컨베이어 시스템':'Sorting & Transfer','자동화 시스템':'Automated Network','상하차 시스템':'Loading & Unloading'};
+  const SKY={ko:'오늘 밤에도 전국의 길 위에서, / 더 운반이 화물을 움직입니다.',en:'Tonight, on roads across the country, / THE UNBAN keeps freight moving.'};
+  const TITLE={ko:document.title,en:'THE UNBAN — CJ Logistics'};
+  const KO=/[가-힣]/,skip=el=>el.closest('script,style,#sky .sk-copy p,.ab-stats strong');
+  const pick=(el,k)=>(el.closest('.gnb,.mnav')&&MENU[k])||(el.closest('.fv-lab,.fv-ml')&&LAB[k])||EN[k];
+  /* 원문 모아 두기 */
+  const texts=[],attrs=[];
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode())if(KO.test(n.nodeValue)&&!skip(n.parentElement))texts.push([n,n.nodeValue]);
+  document.querySelectorAll('[aria-label],[alt],[title],[data-name]').forEach(e=>{if(e.closest('#sky .sk-copy p'))return;
+    ['aria-label','alt','title','data-name'].forEach(a=>{const v=e.getAttribute(a);if(v&&KO.test(v))attrs.push([e,a,v])})});
+  const man=document.querySelector('.ab-stats li[data-suf="만+"]');
+  let cur='ko';
+  const apply=lang=>{
+    const en=lang==='en';cur=lang;
+    texts.forEach(([nd,o])=>{if(!en){nd.nodeValue=o;return}const k=o.trim(),v=pick(nd.parentElement,k);if(v==null)return;
+      nd.nodeValue=v[0]==='='?v.slice(1):o.slice(0,o.indexOf(k))+v+o.slice(o.indexOf(k)+k.length)});
+    attrs.forEach(([e,a,o])=>{const v=en?EN[o]:o;if(v!=null)e.setAttribute(a,v)});
+    /* 7만+ → 70K+ (숫자 올라가는 효과도 같은 값으로) */
+    if(man){man.dataset.n=en?'70':'7';man.dataset.suf=en?'K+':'만+';man.querySelector('strong').innerHTML=en?'70K<i>+</i>':'7만<i>+</i>'}
+    const sky=document.getElementById('sky');if(sky&&sky._text)sky._text(SKY[lang],SKY[lang].replace(' / ',' '));
+    document.documentElement.lang=lang;document.title=TITLE[lang];
+    document.querySelectorAll('.lang-cur').forEach(e=>e.textContent=en?'EN':'KR');
+    document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang)});
+    try{localStorage.setItem('unban-lang',lang)}catch(e){}
+    dispatchEvent(new Event('resize'));   /* 글자 길이가 바뀌니 히어로·카드 자리 다시 계산 */
+  };
+  /* 헤더 드롭다운 */
+  const box=document.querySelector('.lang-box'),btn=box&&box.querySelector('.lang');
+  const openBox=v=>{box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v)};
+  if(box){btn.addEventListener('click',e=>{e.stopPropagation();openBox(!box.classList.contains('open'))});
+    document.addEventListener('click',e=>{if(!box.contains(e.target))openBox(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')openBox(false)})}
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==cur)apply(b.dataset.lang);if(box)openBox(false)}));
+  /* 처음 언어: 주소 ?lang= → 저장된 값 → 한국어 */
+  let start=new URLSearchParams(location.search).get('lang');
+  if(!start){try{start=localStorage.getItem('unban-lang')}catch(e){}}
+  apply(start==='en'?'en':'ko');
 }
 </script>
 </body>
