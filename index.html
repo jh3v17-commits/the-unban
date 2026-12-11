@@ -53,6 +53,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .hd.scrolled::after{background:#fff;border-top:1px solid #e6ecf5}
 .hd.scrolled .gnb>ul>li:hover .d1,.hd.scrolled .gnb>ul>li:focus-within .d1,.hd.scrolled .sub a:hover,.hd.scrolled .sub a:focus{color:var(--blue)}
 .hd.scrolled .admin:hover,.hd.scrolled .admin:focus{background:var(--blue);color:#fff}
+/* PC: 영상·어두운 화면(경영이념 영상·운임·FA 영상·마무리·푸터) 위에선 헤더 배경 없이 투명 + 흰 글씨·흰 로고 (2026-12-12 사용자 요청) */
+@media (min-width:769px){.hd.vid .gnb .d1,.hd.vid .lang{color:#fff}.hd .logo img{transition:opacity .18s}}
 .hd .wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;width:min(1584px,92vw)}
 .hd .logo{display:flex;align-items:center;flex:none}
 .hd .logo img{height:44px;width:auto;max-width:none}
@@ -829,8 +831,16 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     else if(k==='ArrowUp'||k==='PageUp')step(-1,e);
   });
   const hd=document.getElementById('hd');
-  const paint=()=>{hd.classList.toggle('scrolled',scrollY>40);const c=cur();[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===c));dots.classList.toggle('light',secs[c].classList.contains('ft'))};
+  /* 헤더 뒤가 영상·어두운 화면이면 흰 배경 대신 투명 + 흰 로고 (PC만, 모바일은 아래 모바일 코드가 따로 함) */
+  const vidQ='#about.full,#value,#service.full,#sky,.ft',pcLogo=hd.querySelector('.logo img');let vidOn=false,vidT=0;
+  const setVid=v=>{if(v===vidOn)return;vidOn=v;hd.classList.toggle('vid',v);if(!pcLogo)return;
+    const src=v?'img/logo_white.png':(document.documentElement.classList.contains('hd-dark')?'img/logo_white.png':'img/logo.png');
+    pcLogo.style.opacity=0;clearTimeout(vidT);vidT=setTimeout(()=>{pcLogo.src=src;pcLogo.style.opacity=1},180)};
+  const paint=()=>{const c=cur(),vid=!mobile()&&scrollY>40&&secs[c].matches(vidQ);setVid(vid);hd.classList.toggle('scrolled',scrollY>40&&!vid);[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===c));dots.classList.toggle('light',secs[c].classList.contains('ft'))};
   addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+  /* 휠 단계로 영상이 화면 전체가 되거나 작아질 때도(스크롤 없이 클래스만 바뀜) 다시 칠함 — 커질 땐 영상이 화면을 다 덮은 뒤(0.85초) 투명으로 */
+  {let mt=0;const mo=new MutationObserver(()=>{clearTimeout(mt);const c=cur();if(secs[c].matches(vidQ)&&!vidOn)mt=setTimeout(paint,850);else paint()});
+   secs.forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}))}
   // 메뉴 링크도 같은 방식으로 이동
   document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const i=secs.findIndex(s=>s.id===id);
     if(i>=0)a.addEventListener('click',e=>{e.preventDefault();a.blur();const k=a.dataset.step;
