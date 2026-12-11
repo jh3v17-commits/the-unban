@@ -108,6 +108,14 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     </div>
   </div>
 </header>
+<!-- 모바일 하단 내비게이션 (wave 방식, 2026-12-12 사용자 요청: 햄버거 대신) — 지금 보는 섹션이 파랑 -->
+<nav class="bnav" aria-label="빠른 이동">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg><span>홈</span></a>
+  <a href="#about"><svg viewBox="0 0 24 24"><path d="M4 20V7l8-4 8 4v13"/><path d="M9.5 20v-5h5v5"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg><span>회사소개</span></a>
+  <a href="#value"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><span>운임 경쟁력</span></a>
+  <a href="#service"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="5" rx="2.5"/><circle cx="7" cy="14.5" r=".6"/><circle cx="12" cy="14.5" r=".6"/><circle cx="17" cy="14.5" r=".6"/><rect x="6" y="5" width="5" height="5" rx="1"/><rect x="13" y="7" width="4" height="3" rx="1"/><path d="M5 17v3M19 17v3"/></svg><span>FA 장비</span></a>
+  <a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-2.5"/></svg><span>고객지원</span></a>
+</nav>
 <!-- 모바일 전체 메뉴 (햄버거) -->
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="mnav-top"><img src="img/logo.png" alt="CJ대한통운" height="34"><button class="mclose" id="mclose" type="button" aria-label="메뉴 닫기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -170,6 +178,14 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const hero=document.currentScript.parentElement,v=hero.querySelector('.hero-intro');
     const skip=()=>{hero.classList.remove('intro');v.remove()};
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){skip();return}   /* PC·모바일 모두 재생 (동작 줄이기 설정이면 건너뜀) */
+    if(matchMedia('(max-width:768px)').matches){   /* 모바일(2026-12-12 사용자 요청): '어떤 화물이든' 영상 0~14초(글자 띠·로고 잘라냄)가 화면 가득 → AI 지도 나올 때 경영이념으로 */
+      hero.classList.add('hm');v.poster='video/intro_m.jpg?v=7';v.src='video/intro_m.mp4?v=7';v.preload='auto';
+      /* 영상 끝(Muse 영상 6초부터 1.5배속, 마지막 '더 운반.' 트레일러 장면) = 히어로를 보고 있으면 바로 경영이념 제목 화면으로 (경영이념은 이 코드보다 아래에 있어서 끝날 때 찾음) */
+      v.addEventListener('ended',()=>{const ab=document.getElementById('about');if(ab&&scrollY<hero.offsetHeight*.5){const to=Math.round(ab.getBoundingClientRect().top+scrollY);if(window._mGlide)window._mGlide(to);else scrollTo({top:to,behavior:'smooth'})}});
+      /* 다시 히어로로 올라오면 처음부터 다시 */
+      if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.ended){v.currentTime=0}const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.6}).observe(hero);
+      const p=v.play();if(p)p.catch(()=>{});
+      return}
     hero.classList.add('intro');
     v.poster='video/intro_poster.jpg?v=4';v.src='video/intro.mp4?v=4';   /* v=4: AI 화질 개선본(2026-12-10 사용자 승인) */
     /* 영상 위치: 파란 도로 장면(영상 높이 1508 중 y 364~1129, 가운데 746)이 헤더 아래 남은 화면의 정중앙에 오도록 → 도로 위아래 여백이 같아짐 */
@@ -238,6 +254,13 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     <li data-n="7000" data-suf="+"><strong>7,000<i>+</i></strong><b>누적 가입 화주사</b><span>제조·유통·식품까지 <br>다양한 화주가 함께합니다</span></li>
     <li data-n="30" data-suf="%"><strong>30<i>%</i></strong><b>영업용 화물차 참여</b><span>국내 영업용 화물차 <br>10대 중 3대가 함께합니다</span></li>
   </ul></div>
+  <!-- 모바일: 숫자마다 영상 카드 한 장(영상이 카드 전체), 아래에서 올라와 쌓임 (2026-12-12) -->
+  <ul class="ab-mob">
+    <li data-suf="만+"><video muted loop playsinline preload="none" poster="video/ab_1.jpg" data-src="video/ab_1.mp4"></video><div class="cd-tx"><strong>7만<i>+</i></strong><b>누적 가입 차주</b><span>전국 차주 네트워크로 <br>언제 어디서나 빠르게 배차</span></div></li>
+    <li><video muted loop playsinline preload="none" poster="video/ab_2.jpg" data-src="video/ab_2.mp4"></video><div class="cd-tx"><strong>80%<i>+</i></strong><b>자동배차 성공률</b><span>AI 자동배차로 <br>기다림 없이 바로 연결</span></div></li>
+    <li><video muted loop playsinline preload="none" poster="video/ab_3.jpg" data-src="video/ab_3.mp4"></video><div class="cd-tx"><strong>7,000<i>+</i></strong><b>누적 가입 화주사</b><span>제조·유통·식품까지 <br>다양한 화주가 함께합니다</span></div></li>
+    <li><video muted loop playsinline preload="none" poster="video/ab_4.jpg" data-src="video/ab_4.mp4"></video><div class="cd-tx"><strong>30<i>%</i></strong><b>영업용 화물차 참여</b><span>국내 영업용 화물차 <br>10대 중 3대가 함께합니다</span></div></li>
+  </ul>
   <script>
   /* 단계 0 = 제목 + 작은 영상 창 / 1~4 = 화면 전체 영상 + 숫자. 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 */
   (()=>{const sec=document.currentScript.parentElement,vids=[...sec.querySelectorAll('.ab-frame video')],
@@ -245,7 +268,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const fmt=(v,suf)=>{const t=Math.round(v).toLocaleString('ko-KR');const m=suf.match(/^(.*?)([+%]*)$/);return t+m[1]+(m[2]?'<i>'+m[2]+'</i>':'')};
     const count=li=>{cancelAnimationFrame(raf);const to=+li.dataset.n,suf=li.dataset.suf,el=li.querySelector('strong'),t0=performance.now(),D=1100;
       const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.innerHTML=fmt(to*e,suf);if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
-    const play=()=>vids.forEach(v=>{if(v.classList.contains('on')&&seen){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
+    const play=()=>vids.forEach(v=>{if(v.classList.contains('on')&&seen&&!matchMedia('(max-width:768px)').matches){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});   /* 모바일은 아래 카드 영상만 */
     const set=k=>{i=Math.max(0,Math.min(N,k));sec.classList.toggle('full',i>0);const vi=Math.max(0,i-1);
       vids.forEach((v,j)=>v.classList.toggle('on',j===vi));stats.forEach((s,j)=>{const on=j===i-1;if(on&&!s.classList.contains('on'))count(s);s.classList.toggle('on',on)});play()};
     sec._step=dir=>{if(matchMedia('(max-width:768px)').matches)return false;const k=i+dir;if(k<0||k>N)return false;set(k);return true};
@@ -314,6 +337,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.vsec .vi *{animation:none!important}.vs-list>li{opacity:1;transform:none}}
 </style>
 <section class="vsec fp" id="value" data-name="운임 경쟁력">
+  <div class="vs-pin">
   <div class="vs-bg" aria-hidden="true">
     <img src="img/vs_bg.jpg" alt="" width="1920" height="1080" loading="lazy">
   </div>
@@ -333,6 +357,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   <path class="ln" d="M8 32l18-10 9 4 19-16"/><path class="ln hd" d="M46 9h9v9"/>
 </svg><b class="tt">기술 기반 운영</b><p class="st">실제 데이터와 현장 경험으로 <br>찾아낸 절감 포인트</p></li>
     </ul>
+    <div class="vs-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
   </div>
   <script>
   /* 스크롤로 진행 (사용자 요청: 호버·자동 돌림 없음)
@@ -344,8 +370,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     if('IntersectionObserver' in window){
       new IntersectionObserver(es=>es.forEach(e=>{vids.forEach(v=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()})}),{rootMargin:'50% 0px'}).observe(sec);
       new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(sec);
-      const io=new IntersectionObserver(es=>es.forEach(e=>{if(mob()&&e.isIntersecting)set(items.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
-      items.forEach(e=>io.observe(e));
+      sec._mobSet=set;   /* 모바일: 맨 앞 카드 밝히기 (아래 카드 스크롤 스크립트가 부름) */
     }else sec.classList.add('in');
     sec._step=dir=>{if(mob())return false;const k=i+dir;if(k<0||k>=items.length)return false;set(k);return true};
     sec._enter=from=>{sec.classList.add('in');set(from==='below'?items.length-1:0)};
@@ -425,6 +450,18 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   <div class="fv-side r" aria-hidden="true"><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" style="object-position:66% 50%"><div class="fv-lab"><em>Loading</em><b>상하차 시스템</b></div></div>
   <div class="fv-txt"><ul class="wrap"><li><span class="fv-no">01</span><b>컨베이어 시스템</b><span class="fv-d">끊김 없는 흐름으로 분류·이송 시간을 줄입니다.</span></li><li><span class="fv-no">02</span><b>자동화 시스템</b><span class="fv-d">데이터로 움직이는 운송 네트워크를 자동화합니다.</span></li><li><span class="fv-no">03</span><b>상하차 시스템</b><span class="fv-d">빠르고 안전한 상하차를 돕습니다.</span></li></ul></div>
   <div class="fv-bar" aria-hidden="true"><ul class="wrap"><li><i></i><span>컨베이어 시스템</span></li><li><i></i><span>자동화 시스템</span></li><li><i></i><span>상하차 시스템</span></li></ul></div>
+  <!-- 모바일: 제목 → 영상이 화면 전체, 스크롤하면 01 → 02 → 03 (2026-12-12) -->
+  <div class="fv-mv"><div class="fv-mpin">
+    <div class="mv"><video muted loop playsinline preload="none" poster="video/fv_1.jpg" data-src="video/fv_1.mp4?v=2"></video></div>
+    <div class="mv"><video muted loop playsinline preload="none" poster="video/fv_2.jpg" data-src="video/fv_2.mp4"></video></div>
+    <div class="mv"><video muted loop playsinline preload="none" poster="video/fv_3.jpg" data-src="video/fv_3.mp4"></video></div>
+    <div class="mv-tx">
+      <div><span class="fv-no">01</span><b>컨베이어 시스템</b><span class="fv-d">끊김 없는 흐름으로 분류·이송 시간을 줄입니다.</span></div>
+      <div><span class="fv-no">02</span><b>자동화 시스템</b><span class="fv-d">데이터로 움직이는 운송 네트워크를 자동화합니다.</span></div>
+      <div><span class="fv-no">03</span><b>상하차 시스템</b><span class="fv-d">빠르고 안전한 상하차를 돕습니다.</span></div>
+      <div class="mv-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div></div>
   <ul class="fv-mob"><li><img src="img/lp_fa_conv.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Conveyor</em><b>컨베이어 시스템</b></div></li><li><img src="img/lp_fa_auto.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Automation</em><b>자동화 시스템</b></div></li><li><img src="img/lp_fa_load.jpg" alt="" width="1536" height="864" loading="lazy"><div class="fv-ml"><em>Loading</em><b>상하차 시스템</b></div></li></ul>
   <script>
   /* 단계 0 = 제목 + 카드 3장 / 1~3 = 가운데가 화면 전체 + 장비 영상 하나씩 / 4 = 다시 카드 3장으로 나옴(다음 휠은 푸터). 풀페이지 스크롤이 sec._step(방향)을 먼저 물어봄 */
@@ -437,7 +474,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
       [L,R].forEach((c,j)=>Object.assign(c.style,{left:(x0+j*2*(cw+g))+'px',top:top+'px',width:cw+'px',height:h+'px'}));
       st.style.setProperty('--ct',top+'px');st.style.setProperty('--cl',(x0+cw+g)+'px');st.style.setProperty('--cr',(r.width-x0-2*cw-g)+'px')};
     const cur=()=>Math.min(i,N)-1;
-    const play=()=>vids.forEach((v,j)=>{const on=seen&&(mob()?j===0:i>0&&i<=N&&j===cur());if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
+    const play=()=>vids.forEach((v,j)=>{const on=seen&&!mob()&&i>0&&i<=N&&j===cur();if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
     const set=k=>{const was=i;i=Math.max(0,Math.min(N+1,k));if(i!==was&&i>0&&i<=N)vids[i-1].currentTime=0;sec.classList.toggle('full',i>0&&i<=N);const c=Math.max(0,cur());
       ps.forEach((p,j)=>{p.classList.toggle('cur',j===c);p.classList.toggle('past',j<c);p.classList.toggle('next',j>c)});
       [txt,bars].forEach(g=>g.forEach((e,j)=>e.classList.toggle('on',j===i-1)));bars.forEach((e,j)=>e.classList.toggle('done',j<i-1));play()};
@@ -498,7 +535,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
     const set=k=>{i=k;sec.classList.add('s1')};
     sec._step=()=>false;
     sec._enter=f=>{i=1;sec.classList.add('s1');reveal(f==='below')};
-    sec._text=(t,label)=>{build(t);p.setAttribute('aria-label',label);reveal(true)};   /* KR/EN 전환용 */
+    sec._text=(t,label)=>{build(t);p.setAttribute('aria-label',label);reveal(true)};
+    sec._reveal=reveal;   /* 모바일: 화면에 들어올 때마다 다시 */   /* KR/EN 전환용 */
     /* 영상: 무한 반복(한 번만 재생해 봤다가 사용자 요청으로 다시 반복). 가까이 오면 불러오고, 보이면 재생 / 벗어나면 멈춤 (동작 줄이기면 첫 장면 사진만) */
     if('IntersectionObserver' in window){
       let vis=false;const load=()=>{if(!v.src&&!reduce){v.src=v.dataset.src;v.load()}},play=()=>{if(vis&&v.src){const q=v.play();if(q)q.catch(()=>{})}};
@@ -790,7 +828,9 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
   // 메뉴 링크도 같은 방식으로 이동
   document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const i=secs.findIndex(s=>s.id===id);
-    if(i>=0)a.addEventListener('click',e=>{e.preventDefault();a.blur();const k=a.dataset.step;go(i,k==null?null:+k)})});
+    if(i>=0)a.addEventListener('click',e=>{e.preventDefault();a.blur();const k=a.dataset.step;
+      if(mobile()&&window._mGlide){window._mGlide(Math.round(secs[i].getBoundingClientRect().top+scrollY));return}   /* 모바일: 스냅과 같은 부드러운 이동 */
+      go(i,k==null?null:+k)})});
 }
 </script>
 <script>
@@ -866,6 +906,239 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   t.onclick=()=>{t.classList.add('fly');setTimeout(()=>{t.classList.remove('fly');upd()},1200);const d=document.querySelector('.dots button');if(d&&!matchMedia('(max-width:768px)').matches)d.click();else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 }
 </script>
+<!-- ========== 모바일 2026-12-12: 하단 내비 · 히어로 영상 · 전체화면 영상 카드 · 고정 섹션 (wave-headphone 방식) ========== -->
+<style>
+.bnav,.ab-mob,.fv-mv,.vs-dots{display:none}
+.mh-ln{display:block}   /* 제목 줄 (모션용으로 JS가 감쌈) */
+.vs-pin{display:contents}   /* PC에서는 없는 것처럼 */
+@media (max-width:768px){
+  :root{--bn:calc(62px + env(safe-area-inset-bottom, 0px));--hh:56px;--sh:calc(100svh - var(--bn))}   /* --sh = 하단 내비 뺀 화면 높이 */
+  body{padding-bottom:var(--bn)}
+  html,body{overflow-anchor:none}
+  /* 헤더: 햄버거·ADMIN 없애고 언어 버튼만(ADMIN 모양 그대로) */
+  .hamb,.mnav,.util .admin{display:none!important}
+  .hd .logo img{transition:opacity .18s}
+  .hd,.hd.scrolled{background:transparent!important;box-shadow:none!important}   /* 모바일 헤더는 색 없이 투명 (2026-12-12 사용자 요청) → 영상·카드가 화면 맨 위부터 꽉 참 */
+  .util .lang{height:30px;padding:0 10px 0 14px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;gap:2px}
+  .util .lang svg{width:18px;height:18px}
+  .lang-menu{left:auto;right:0;transform:translateY(-4px)}
+  .lang-box.open .lang-menu{transform:none}
+  /* 하단 내비게이션 */
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:55;height:var(--bn);padding-bottom:env(safe-area-inset-bottom, 0px);display:grid;grid-template-columns:repeat(5,1fr);
+    background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(6,25,64,.08)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8f9bb5;font-size:11px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:color .3s;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+  .bnav a.on{color:var(--blue)}
+  .bnav a.on svg{transform:translateY(-1px) scale(1.08)}
+  .bnav a:active svg{transform:scale(.88)}
+  .totop{bottom:calc(var(--bn) + 14px)}
+
+  /* 히어로: '어떤 화물이든' 영상(0~14초, 글자 띠 잘라냄)이 화면 가득 → 끝나면 경영이념으로 */
+  .hero.hm{height:var(--sh);min-height:0;background:#dbe7f6}   /* 세로 9:16 Muse 영상이 헤더 아래 ~ 하단 내비 위를 꽉 채움 */
+  .hero.hm .stage-wrap,.hero.hm .hero-copy{display:none}
+  .hero.hm .hero-intro{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:auto;object-fit:cover;object-position:50% 50%!important;z-index:1;background:#dbe7f6}
+
+  /* 경영이념: 영상 카드 4장 — 모서리 없이 화면 꽉 차게, 아래에서 올라와 쌓임 */
+  .about,.vsec,.fv{overflow:visible!important}   /* 화면에 멈추는(sticky) 효과가 되려면 잘라내기 없어야 함 */
+  .ab-frame,.ab-stats{display:none!important}
+  .ab-mob{display:block;list-style:none;width:100%;margin:24px 0 0;padding:0;position:relative}
+  .ab-mob li{position:sticky;top:0;height:var(--sh);overflow:hidden;background:#0b1a3a;
+    transform:scale(var(--sc,1));transform-origin:50% 0;filter:brightness(calc(1 - var(--dk,0)));will-change:transform}
+  .ab-mob li+li{margin-top:0}   /* 다음 카드가 바로 이어서 올라옴(빈 구간 없음) */
+  .ab-mob{background:#061940}   /* 앞 카드가 작아질 때 양옆이 흰색 대신 어둡게 */
+  .ab-mob::after{content:"";display:block;height:20svh}
+  .ab-mob video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ab-mob li::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,25,64,.8) 0%,rgba(6,25,64,.15) 50%,rgba(6,25,64,0) 70%)}
+  .cd-tx{position:absolute;left:20px;right:20px;bottom:28px;z-index:1;color:#fff}
+  .cd-tx strong{display:block;font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em}
+  .cd-tx strong i{font-style:normal;color:var(--blue)}
+  .cd-tx b{display:block;margin-top:12px;font-size:19px;font-weight:700}
+  .cd-tx span{display:block;margin-top:6px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.82)}
+  .cd-tx span br{display:none}
+  .cd-tx>*{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .cd-tx b{transition-delay:.12s}.cd-tx span{transition-delay:.22s}
+  .ab-mob li.on .cd-tx>*{opacity:1;transform:none}
+  .ab-mob video{transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  .ab-mob li.on video{transform:none}
+
+  /* 경영이념·FA 제목: 가운데 정렬 + 화면 전체 + 들어올 때마다 모션 → 그다음 영상 (2026-12-12) */
+  .about,.fv{padding-top:0!important;padding-bottom:0!important}
+  .ab-mob::after{display:none}   /* 섹션 사이 흰 여백 없이 바로 이어지게 (2026-12-12 사용자 요청) */
+  .ab-head,.fv-head{position:relative!important;top:auto;height:var(--sh);padding-top:var(--hh);display:flex;align-items:center;justify-content:center;text-align:center;opacity:1!important;transform:none!important;overflow:hidden}
+  .ab-head .wrap,.fv-head .wrap{display:block!important;text-align:center}
+  .ab-head p,.fv-head p{text-align:center!important;margin:18px auto 0!important;max-width:300px;font-size:16px!important}
+  .ab-head p br,.fv-head p br{display:none}
+  .ab-head .eyebrow,.fv-head .eyebrow{display:inline-block}
+  .ab-mob,.fv-mv{margin-top:0!important}
+  /* 모션: 영문 작은 제목은 글자 간격이 벌어지며, 큰 제목은 줄마다 아래에서 올라오며 또렷해지고, 설명은 늦게, 강조 글자엔 밑줄이 그어짐 */
+  .mh-ln{display:block;overflow:hidden;padding-bottom:.08em}
+  .mh-ln>span{display:block;transform:translateY(105%);filter:blur(6px);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+  .mh-ln+.mh-ln>span{transition-delay:.12s}
+  .ab-head .eyebrow,.fv-head .eyebrow{opacity:0;letter-spacing:0;transition:opacity .8s,letter-spacing 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ab-head p,.fv-head p{opacity:0;transform:translateY(14px);transition:opacity .8s .55s,transform .9s .55s}
+  .ab-head p em,.fv-head p em{background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 2px no-repeat;transition:background-size .8s 1.1s}
+  .hin .eyebrow{opacity:1;letter-spacing:.14em}
+  .hin .mh-ln>span{transform:none;filter:none}
+  .hin p{opacity:1;transform:none}
+  .hin p em{background-size:100% 2px}
+  /* 아래로 내리라는 표시: 세로 선 위로 점이 흘러내림 */
+  .ab-head::after,.fv-head::after{content:"";position:absolute;left:50%;bottom:28px;width:1px;height:44px;margin-left:-.5px;
+    background:linear-gradient(var(--blue),var(--blue)) 0 0/1px 14px no-repeat,rgba(8,42,129,.15);opacity:0;transition:opacity .6s 1.3s}
+  .hin::after{opacity:1;animation:mhCue 1.8s ease-in-out 1.3s infinite}
+  @keyframes mhCue{0%{background-position:0 -14px,0 0}100%{background-position:0 44px,0 0}}
+
+  /* 운임 경쟁력: 배경 사진은 화면에 고정, 스크롤하면 세 가지가 하나씩 바뀜(카드 상자 없음, PC처럼 아이콘 모션) */
+  .vsec{display:block;height:calc(var(--sh) * 3.2);min-height:0;padding:0!important}
+  .vs-pin{display:block;position:sticky;top:0;height:var(--sh);overflow:hidden}
+  .vs-bg img{object-position:50% 50%}
+  .vsec .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--hh)}
+  .vs-hd{margin:0}
+  .vs-list{display:grid;grid-template-columns:1fr;margin:44px 0 0;gap:0}
+  .vs-list>li{grid-area:1/1;padding:0!important;opacity:0!important;transform:translateY(26px)!important;transition:opacity .55s,transform .7s cubic-bezier(.2,.7,.2,1)!important;pointer-events:none}
+  .vs-list>li.on{opacity:1!important;transform:none!important;pointer-events:auto}
+  .vs-list>li.up{transform:translateY(-26px)!important}
+  .vs-bg img{transform:scale(calc(1.03 + var(--vp,0) * .07));transition:transform .2s linear;will-change:transform}
+  .vs-list .vi{width:112px;height:112px;margin:0 auto}
+  .vs-list .tt{margin-top:18px;font-size:24px}
+  .vs-list .st{margin-top:8px;font-size:15px}
+  .vs-dots{display:flex!important;justify-content:center;gap:8px;margin-top:30px}
+  .vs-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .4s,background .4s}
+  .vs-dots i.on{width:22px;background:#ffc83d}
+
+  /* FA 장비: 제목 → 영상이 화면 전체로, 스크롤하면 01 → 02 → 03 영상이 오른쪽에서 넘어옴 */
+  .fv{padding-bottom:0!important}
+  .fv-mob{display:none!important}
+  .fv-mv{display:block;position:relative;height:calc(var(--sh) * 3.4);margin-top:28px}
+  .fv-mpin{position:sticky;top:0;height:var(--sh);overflow:hidden;background:#061940}
+  .mv{position:absolute;inset:0;transform:translateX(100%);transition:transform .9s cubic-bezier(.65,0,.35,1)}
+  .mv.past{transform:translateX(-30%)}
+  .mv.on{transform:none}
+  .mv video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1) .3s}
+  .mv.on video{transform:none}
+  .fv-mpin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(6,25,64,.85) 0%,rgba(6,25,64,.2) 45%,rgba(6,25,64,0) 65%)}
+  .mv-tx{position:absolute;left:20px;right:20px;bottom:30px;z-index:2;color:#fff;display:grid}
+  .mv-tx>div{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s}
+  .mv-tx>div.on{opacity:1;transform:none;transition-delay:.3s}
+  .mv-tx .fv-no{display:block;font-size:64px;font-weight:800;line-height:1;color:#6fb6ff;letter-spacing:-.03em}
+  .mv-tx b{display:block;margin-top:10px;font-size:24px;font-weight:700}
+  .mv-tx .fv-d{display:block;margin-top:6px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.82)}
+  .mv-tx>.mv-bar{grid-area:2/1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;opacity:1!important;transform:none!important}
+  .mv-bar i{height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+  .mv-bar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s}
+  .mv-bar i.on::after{transform:none}
+
+  /* 마무리: 문구는 위 가운데 고정 + 단어마다 나타남, 영상은 작게 → 둘레 검정 그라데이션이 보이게(PC처럼) */
+  .sk{height:var(--sh);min-height:520px;padding:0}
+  .sk-copy,.sk.s1 .sk-copy{position:absolute;top:calc(var(--hh) + 9svh);left:0;right:0;z-index:3;transform:none;padding:0 20px;text-align:center}
+  .sk-copy p{font-size:22px;text-align:center;margin:0 auto}
+  .sk-vid,.sk.s1 .sk-vid{position:absolute;left:-6%;right:-6%;width:auto;top:auto;bottom:5%;height:56%;margin:0;aspect-ratio:auto;transform:none;opacity:1;
+    -webkit-mask:linear-gradient(180deg,transparent 0,#000 30%,#000 72%,transparent 100%),linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);
+    -webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent 0,#000 30%,#000 72%,transparent 100%),linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-composite:intersect}
+}
+/* 모바일: 한 화면씩 멈췄다가 다음으로 (스크롤 스냅, 2026-12-12) — 멈출 자리는 JS가 .snaps 안에 점으로 찍음 */
+.snaps{position:absolute;left:0;top:0;width:1px;height:0;pointer-events:none;visibility:hidden}
+.snaps i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+@media (max-width:768px){html{scroll-snap-type:y mandatory}}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){.ab-mob li{transform:none;filter:none}.mh-ln>span,.ab-head .eyebrow,.fv-head .eyebrow,.ab-head p,.fv-head p{transition:none!important;transform:none!important;filter:none!important;opacity:1!important}}
+</style>
+<script>
+/* 모바일: 경영이념 카드 쌓기 · 운임/FA 고정 구간 진행 · 카드 영상 재생 · 하단 내비 표시 · 마무리 문구 모션 */
+{
+  const mq=matchMedia('(max-width:768px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const cards=[...document.querySelectorAll('.ab-mob>li')];
+  const vsec=document.getElementById('value'),vitems=[...document.querySelectorAll('.vs-list>li')],vdots=[...document.querySelectorAll('.vs-dots i')];
+  const fmv=document.querySelector('.fv-mv'),mvs=[...document.querySelectorAll('.mv')],mtx=[...document.querySelectorAll('.mv-tx>div')],mbar=[...document.querySelectorAll('.mv-bar i')];
+  const navs=[...document.querySelectorAll('.bnav a')],navSecs=navs.map(a=>document.querySelector(a.getAttribute('href')));
+  const prog=el=>{const r=el.getBoundingClientRect(),span=el.offsetHeight-innerHeight;return span>0?Math.min(1,Math.max(0,-r.top/span)):0};
+  let tick=false,vOn=-1,fOn=-1;
+  /* 숫자 0부터 올라가기 (7만 / 80% / 7,000 / 30, 영어 70K 등 — 앞 숫자만 바꾸고 뒤 글자는 그대로) */
+  const countUp=c=>{const st=c.querySelector('.cd-tx strong');if(!st||reduce)return;const tn=[...st.childNodes].find(n=>n.nodeType===3);if(!tn)return;
+    const m=(st._orig||(st._orig=tn.nodeValue)).match(/^([\d,]+)(.*)$/);if(!m)return;
+    if(tn.nodeValue!==st._orig&&!st._run){st._orig=tn.nodeValue}   /* 언어가 바뀌었으면 새 글자 기준 */
+    const m2=st._orig.match(/^([\d,]+)(.*)$/);if(!m2)return;const to=+m2[1].replace(/,/g,''),comma=m2[1].includes(','),rest=m2[2],t0=performance.now(),D=1100;st._run=1;
+    const f=n=>{const k=Math.min(1,(n-t0)/D),v=Math.round(to*(1-Math.pow(1-k,3)));tn.nodeValue=(comma?v.toLocaleString('en-US'):v)+rest;if(k<1)requestAnimationFrame(f);else{tn.nodeValue=st._orig;st._run=0}};requestAnimationFrame(f)};
+  const darkQ=['.ab-mob>li','#value','.fv-mpin','#sky','.ft'],hdLogo=document.querySelector('#hd .logo img');let hdDark=false,logoT=0;
+  const playMv=()=>mvs.forEach((m,i)=>{const v=m.querySelector('video'),r=fmv.getBoundingClientRect(),vis=mq.matches&&r.top<innerHeight&&r.bottom>0;
+    if(vis&&i===fOn){if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.load()}if(!reduce){const p=v.play();if(p)p.catch(()=>{})}}else v.pause()});
+  const upd=()=>{tick=false;
+    if(!mq.matches){cards.forEach(c=>{c.style.removeProperty('--sc');c.style.removeProperty('--dk')});if(hdDark){hdDark=false;document.documentElement.classList.remove('hd-dark');if(hdLogo)hdLogo.src='img/logo.png'}return}
+    /* 경영이념 카드: 다음 카드가 덮을수록 앞 카드 0.92배·어둡게 */
+    cards.forEach((c,i)=>{const n=cards[i+1];let p=0;
+      if(n&&!reduce){const top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight;p=Math.min(1,Math.max(0,(top+h-n.getBoundingClientRect().top)/h))}
+      c.style.setProperty('--sc',(1-.08*p).toFixed(4));c.style.setProperty('--dk',(p*.45).toFixed(3))});
+    /* 경영이념 카드: 화면을 거의 다 채운 카드가 '지금 카드' → 글이 올라오고 숫자가 0부터 올라감 */
+    {let a=-1;cards.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<innerHeight*.35&&r.bottom>innerHeight*.5)a=i});
+     cards.forEach((c,i)=>{const on=i===a;if(on&&!c.classList.contains('on'))countUp(c);c.classList.toggle('on',on)})}
+    /* 운임 경쟁력: 고정된 화면에서 스크롤 진행에 따라 1 → 2 → 3 */
+    if(vsec){const k=Math.min(vitems.length-1,Math.floor(prog(vsec)*vitems.length*.999));
+      if(k!==vOn){vOn=k;vsec.classList.add('in');if(vsec._mobSet)vsec._mobSet(k);vdots.forEach((d,j)=>d.classList.toggle('on',j===k));vitems.forEach((it,j)=>it.classList.toggle('up',j<k))}
+      vsec.style.setProperty('--vp',prog(vsec).toFixed(3))}
+    /* FA 장비: 고정된 화면에서 영상 01 → 02 → 03 */
+    if(fmv){const k=Math.min(mvs.length-1,Math.floor(prog(fmv)*mvs.length*.999));
+      if(k!==fOn){fOn=k;mvs.forEach((m,j)=>{m.classList.toggle('on',j===k);m.classList.toggle('past',j<k)});mtx.forEach((t,j)=>t.classList.toggle('on',j===k));mbar.forEach((b,j)=>b.classList.toggle('on',j<=k));
+        const v=mvs[k].querySelector('video');try{v.currentTime=0}catch(e){}}
+      playMv()}
+    /* 헤더 뒤가 어두운 화면(영상 카드·운임·FA 영상·마무리·푸터)이면 헤더 로고를 흰 글씨 로고로 (헤더는 투명이라) */
+    {let dark=false;const hy=28;for(const q of darkQ){for(const el of document.querySelectorAll(q)){const r=el.getBoundingClientRect();if(r.top<=hy&&r.bottom>hy){dark=true;break}}if(dark)break}
+     if(dark!==hdDark){hdDark=dark;document.documentElement.classList.toggle('hd-dark',dark);if(hdLogo){const src=dark?'img/logo_white.png':'img/logo.png';hdLogo.style.opacity=0;clearTimeout(logoT);logoT=setTimeout(()=>{hdLogo.src=src;hdLogo.style.opacity=1},180)}}}
+    /* 하단 내비: 화면 45% 지점을 지난 마지막 섹션(맨 위에서는 홈) */
+    const mid=innerHeight*.45;let b=0;if(scrollY>40)navSecs.forEach((x,i)=>{if(x&&x.getBoundingClientRect().top<=mid)b=i});
+    navs.forEach((a,i)=>a.classList.toggle('on',i===b));
+  };
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);upd();
+  /* 한 화면씩 멈출 자리: 히어로 · 경영이념 제목 · 영상 카드 4장 · 운임 1/2/3 · FA 제목 · FA 영상 1/2/3 · 마무리 · 맨 아래 */
+  const snapBox=document.createElement('div');snapBox.className='snaps';snapBox.setAttribute('aria-hidden','true');document.body.appendChild(snapBox);
+  const snaps=()=>{if(!mq.matches){snapBox.innerHTML='';return}
+    const Y=el=>el.getBoundingClientRect().top+scrollY,hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||56,H=innerHeight;
+    const pts=[0];const q=x=>document.querySelector(x);
+    const abh=q('.ab-head');if(abh)pts.push(Y(abh));
+    cards.forEach(c=>{const st=parseFloat(getComputedStyle(c).top)||0;c.style.position='static';pts.push(Y(c)-st);c.style.position=''});   /* 카드가 멈춘 자리 */
+    if(vsec){const t=Y(vsec),sp=vsec.offsetHeight-H;[0,.5,1].forEach(f=>pts.push(t+sp*f))}
+    const fh=q('.fv-head');if(fh)pts.push(Y(fh));
+    if(fmv){const t=Y(fmv),sp=fmv.offsetHeight-H,pt=parseFloat(getComputedStyle(fmv.querySelector('.fv-mpin')).top)||0;pts.push(t-pt,t+sp*.5,t+sp)}
+    const sk=document.getElementById('sky');if(sk)pts.push(Y(sk));
+    pts.push(document.documentElement.scrollHeight-H);
+    snapBox.innerHTML=[...new Set(pts.map(Math.round))].sort((a,b)=>a-b).map(y=>'<i style="top:'+Math.max(0,y)+'px"></i>').join('')};
+  let sT;const reSnap=()=>{clearTimeout(sT);sT=setTimeout(snaps,150)};
+  addEventListener('resize',reSnap);addEventListener('load',snaps);if(document.fonts)document.fonts.ready.then(snaps);snaps();
+  document.querySelectorAll('.lang-menu button,.mlang button').forEach(b=>b.addEventListener('click',reSnap));
+  /* 모바일 크기 + 트랙패드·마우스 휠: 한 번 쓸면 한 칸만 (관성 신호 때문에 01→02→03이 휙휙 넘어가던 것 고침, PC와 같은 방식)
+     손가락 터치 스크롤은 그대로(스냅이 한 칸씩 멈춤) */
+  {const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,html=document.documentElement;
+   let busy=false,quiet=0,needQ=false,lastW=0,lastA=0,raf2=0;
+   const glide=to=>{const from=scrollY,t0=performance.now(),D=reduce?0:700;busy=true;html.style.scrollSnapType='none';cancelAnimationFrame(raf2);
+     const tk=n=>{const p=D?Math.min(1,(n-t0)/D):1;scrollTo(0,Math.round(from+(to-from)*ease(p)));
+       if(p<1)raf2=requestAnimationFrame(tk);else{scrollTo(0,to);html.style.scrollSnapType='';busy=false;quiet=performance.now()+300;needQ=true}};
+     raf2=requestAnimationFrame(tk)};
+   addEventListener('wheel',e=>{if(!mq.matches||e.ctrlKey)return;e.preventDefault();
+     const now=performance.now(),gap=now-lastW,ab=Math.abs(e.deltaY);lastW=now;
+     if(busy||now<quiet){lastA=ab;return}
+     if(needQ){const fresh=gap>220||ab>lastA+5;lastA=ab;if(!fresh)return;needQ=false}
+     lastA=ab;if(ab<2)return;
+     const pts=[...snapBox.children].map(i=>parseFloat(i.style.top)),y=scrollY,d=Math.sign(e.deltaY);
+     const to=d>0?pts.find(p=>p>y+3):[...pts].reverse().find(p=>p<y-3);
+     if(to!=null)glide(to)},{passive:false});
+   /* 하단 메뉴 등 링크 이동도 같은 부드러운 이동 */
+   window._mGlide=glide;}
+  /* 경영이념 카드 영상: 가까이 오면 불러오고, 보이면 재생 / 벗어나면 멈춤 */
+  const vids=[...document.querySelectorAll('.ab-mob video')];
+  if('IntersectionObserver' in window){
+    const ld=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&mq.matches){const v=e.target;if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.load()}ld.unobserve(v)}}),{rootMargin:'100% 0px'});
+    const pl=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&mq.matches&&!reduce){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.25});
+    vids.forEach(v=>{ld.observe(v);pl.observe(v);v.addEventListener('canplay',()=>{const r=v.getBoundingClientRect();if(mq.matches&&!reduce&&r.bottom>0&&r.top<innerHeight){const p=v.play();if(p)p.catch(()=>{})}})});
+    /* 경영이념·FA 제목 화면: 들어올 때마다 모션 다시 (모바일) */
+    const heads=[...document.querySelectorAll('.ab-head,.fv-head')];
+    heads.forEach(h=>{const t=h.querySelector('h2');if(t&&!t.dataset.mh){t.dataset.mh=1;   /* 줄마다 감싸기 (<br> 기준) */
+      const lines=t.innerHTML.split(/<br\s*\/?>/i);t.innerHTML=lines.map(l=>'<span class="mh-ln"><span>'+l+'</span></span>').join('')}});
+    const hio=new IntersectionObserver(es=>es.forEach(e=>{if(!mq.matches){e.target.classList.add('hin');return}e.target.classList.toggle('hin',e.isIntersecting)}),{threshold:.35});
+    heads.forEach(h=>hio.observe(h));
+    /* 마무리 문구: 화면에 들어올 때마다 단어가 하나씩 또렷하게 */
+    const sky=document.getElementById('sky');let skIn=false;
+    if(sky)new IntersectionObserver(es=>es.forEach(e=>{if(!mq.matches)return;if(e.isIntersecting&&!skIn){skIn=true;sky.classList.add('s1');if(sky._reveal)sky._reveal(false)}else if(!e.isIntersecting)skIn=false}),{threshold:.45}).observe(sky);
+  }
+}
+</script>
 <script>
 /* KR / EN 전환 (2026-12-10 사용자 요청, PC·모바일 공통)
    - 페이지의 한글 글자를 아래 사전으로 바꿈(원문은 기억해 두었다가 KR 누르면 되돌림)
@@ -908,7 +1181,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   const LAB={'컨베이어 시스템':'Sorting & Transfer','자동화 시스템':'Automated Network','상하차 시스템':'Loading & Unloading'};
   const SKY={ko:'오늘 밤에도 전국의 길 위에서, / 더 운반이 화물을 움직입니다.',en:'Tonight, on roads across the country, / THE UNBAN keeps freight moving.'};
   const TITLE={ko:document.title,en:'THE UNBAN — CJ Logistics'};
-  const KO=/[가-힣]/,skip=el=>el.closest('script,style,#sky .sk-copy p,.ab-stats strong');
+  const KO=/[가-힣]/,skip=el=>el.closest('script,style,#sky .sk-copy p,.ab-stats strong,.ab-mob strong');
   const pick=(el,k)=>(el.closest('.gnb,.mnav')&&MENU[k])||(el.closest('.fv-lab,.fv-ml')&&LAB[k])||EN[k];
   /* 원문 모아 두기 */
   const texts=[],attrs=[];
@@ -916,7 +1189,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
   while(n=w.nextNode())if(KO.test(n.nodeValue)&&!skip(n.parentElement))texts.push([n,n.nodeValue]);
   document.querySelectorAll('[aria-label],[alt],[title],[data-name]').forEach(e=>{if(e.closest('#sky .sk-copy p'))return;
     ['aria-label','alt','title','data-name'].forEach(a=>{const v=e.getAttribute(a);if(v&&KO.test(v))attrs.push([e,a,v])})});
-  const man=document.querySelector('.ab-stats li[data-suf="만+"]');
+  const mans=[...document.querySelectorAll('li[data-suf="만+"]')];
   let cur='ko';
   const apply=lang=>{
     const en=lang==='en';cur=lang;
@@ -924,7 +1197,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
       nd.nodeValue=v[0]==='='?v.slice(1):o.slice(0,o.indexOf(k))+v+o.slice(o.indexOf(k)+k.length)});
     attrs.forEach(([e,a,o])=>{const v=en?EN[o]:o;if(v!=null)e.setAttribute(a,v)});
     /* 7만+ → 70K+ (숫자 올라가는 효과도 같은 값으로) */
-    if(man){man.dataset.n=en?'70':'7';man.dataset.suf=en?'K+':'만+';man.querySelector('strong').innerHTML=en?'70K<i>+</i>':'7만<i>+</i>'}
+    mans.forEach(man=>{if(man.dataset.n)man.dataset.n=en?'70':'7';man.dataset.suf=en?'K+':'만+';man.querySelector('strong').innerHTML=en?'70K<i>+</i>':'7만<i>+</i>'});
     const sky=document.getElementById('sky');if(sky&&sky._text)sky._text(SKY[lang],SKY[lang].replace(' / ',' '));
     document.documentElement.lang=lang;document.title=TITLE[lang];
     document.querySelectorAll('.lang-cur').forEach(e=>e.textContent=en?'EN':'KR');
