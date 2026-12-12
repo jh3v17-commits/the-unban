@@ -1054,6 +1054,28 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .snaps{position:absolute;left:0;top:0;width:1px;height:0;pointer-events:none;visibility:hidden}
 .snaps i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
 @media (max-width:768px){html{scroll-snap-type:y mandatory}}
+/* 모바일 글자·아이콘 크게 (2026-12-12 사용자 요청: PC에 비해 너무 작음) — 화면 폭에 맞춰 커지되 줄이 넘치지 않게 vw로 */
+@media (max-width:768px){
+  .eyebrow,.vsec .eyebrow{font-size:15px}
+  .ab-head .h2,.fv-head .h2,.vs-hd .h2{font-size:min(9vw,40px);line-height:1.25}
+  .ab-head p,.fv-head p{font-size:min(4.8vw,20px)!important;max-width:340px;line-height:1.6}
+  .hin .eyebrow{padding-left:.14em}   /* 글자 간격 때문에 왼쪽으로 치우쳐 보이던 것 가운데로 */
+  .cd-tx{bottom:34px}
+  .cd-tx strong{font-size:min(18vw,76px)}
+  .cd-tx b{margin-top:14px;font-size:min(6.4vw,28px)}
+  .cd-tx span{margin-top:8px;font-size:min(4.5vw,19px)}
+  .vs-list{margin-top:48px}
+  .vs-list .vi{width:min(40vw,170px);height:min(40vw,170px)}
+  .vs-list .tt{margin-top:22px;font-size:min(8vw,34px)}
+  .vs-list .st{margin-top:10px;font-size:min(4.8vw,20px)}
+  .vs-dots{margin-top:34px}
+  .vs-list .st,.cd-tx span,.cd-tx b,.mv-tx .fv-d,.ab-head p,.fv-head p{word-break:keep-all}   /* 단어 중간에서 줄 안 바뀌게 (예: '포인/트') */
+  .mv-tx .fv-no{font-size:min(21vw,88px)}
+  .mv-tx b{font-size:min(7.4vw,32px)}
+  .mv-tx .fv-d{font-size:min(4.5vw,19px)}
+  .sk-copy,.sk.s1 .sk-copy{padding:0 12px}
+  .sk-copy p{font-size:min(6.6vw,30px);line-height:1.5}
+}
 @media (max-width:768px) and (prefers-reduced-motion:reduce){.ab-mob li{transform:none;filter:none}.mh-ln>span,.ab-head .eyebrow,.fv-head .eyebrow,.ab-head p,.fv-head p{transition:none!important;transform:none!important;filter:none!important;opacity:1!important}}
 </style>
 <script>
